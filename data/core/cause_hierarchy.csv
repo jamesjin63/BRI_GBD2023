@@ -1,0 +1,47 @@
+level,cause_id,cause_name,parent_id,parent_name
+1,9999,Communicable diseases,,
+2,344,Neglected tropical diseases and malaria,9999.0,Communicable diseases
+2,955,HIV/AIDS and sexually transmitted infections,9999.0,Communicable diseases
+2,956,Respiratory infections and tuberculosis,9999.0,Communicable diseases
+2,957,Enteric infections,9999.0,Communicable diseases
+2,961,Other infectious diseases,9999.0,Communicable diseases
+3,345,Malaria,344.0,Neglected tropical diseases and malaria
+3,346,Chagas disease,344.0,Neglected tropical diseases and malaria
+3,347,Leishmaniasis,344.0,Neglected tropical diseases and malaria
+3,350,African trypanosomiasis,344.0,Neglected tropical diseases and malaria
+3,351,Schistosomiasis,344.0,Neglected tropical diseases and malaria
+3,352,Cysticercosis,344.0,Neglected tropical diseases and malaria
+3,353,Cystic echinococcosis,344.0,Neglected tropical diseases and malaria
+3,354,Lymphatic filariasis,344.0,Neglected tropical diseases and malaria
+3,355,Onchocerciasis,344.0,Neglected tropical diseases and malaria
+3,356,Trachoma,344.0,Neglected tropical diseases and malaria
+3,357,Dengue,344.0,Neglected tropical diseases and malaria
+3,358,Yellow fever,344.0,Neglected tropical diseases and malaria
+3,359,Rabies,344.0,Neglected tropical diseases and malaria
+3,360,Intestinal nematode infections,344.0,Neglected tropical diseases and malaria
+3,364,Food-borne trematodiases,344.0,Neglected tropical diseases and malaria
+3,365,Other neglected tropical diseases,344.0,Neglected tropical diseases and malaria
+3,405,Leprosy,344.0,Neglected tropical diseases and malaria
+3,843,Ebola,344.0,Neglected tropical diseases and malaria
+3,935,Zika virus,344.0,Neglected tropical diseases and malaria
+3,936,Guinea worm disease,344.0,Neglected tropical diseases and malaria
+3,298,HIV/AIDS,955.0,HIV/AIDS and sexually transmitted infections
+3,393,Sexually transmitted infections excluding HIV,955.0,HIV/AIDS and sexually transmitted infections
+3,297,Tuberculosis,956.0,Respiratory infections and tuberculosis
+3,322,Lower respiratory infections,956.0,Respiratory infections and tuberculosis
+3,328,Upper respiratory infections,956.0,Respiratory infections and tuberculosis
+3,329,Otitis media,956.0,Respiratory infections and tuberculosis
+3,302,Diarrheal diseases,957.0,Enteric infections
+3,321,Other intestinal infectious diseases,957.0,Enteric infections
+3,958,Typhoid and paratyphoid,957.0,Enteric infections
+3,959,Invasive Non-typhoidal Salmonella (iNTS),957.0,Enteric infections
+3,332,Meningitis,961.0,Other infectious diseases
+3,337,Encephalitis,961.0,Other infectious diseases
+3,338,Diphtheria,961.0,Other infectious diseases
+3,339,Pertussis,961.0,Other infectious diseases
+3,340,Tetanus,961.0,Other infectious diseases
+3,341,Measles,961.0,Other infectious diseases
+3,342,Varicella and herpes zoster,961.0,Other infectious diseases
+3,400,Acute hepatitis,961.0,Other infectious diseases
+3,408,Other unspecified infectious diseases,961.0,Other infectious diseases
+3,1048,COVID-19,956.0,Respiratory infections and tuberculosis

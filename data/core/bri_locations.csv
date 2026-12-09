@@ -1,0 +1,152 @@
+location_id,location_name,region,gfdc_country,gfdc_mou_year,gfdc_note,in_gfdc_list
+6,China,Asia,China,2013.0,initiating country,True
+8,Taiwan,Asia,,,,False
+10,Cambodia,Asia,Cambodia,2013.0,,True
+11,Indonesia,Asia,Indonesia,2015.0,,True
+12,Lao People's Democratic Republic,Asia,Lao People's Democratic Republic,2018.0,,True
+13,Malaysia,Asia,Malaysia,2017.0,,True
+14,Maldives,Asia,Maldives,2017.0,,True
+15,Myanmar,Asia,Myanmar,2016.0,,True
+17,Sri Lanka,Asia,Sri Lanka,2017.0,,True
+18,Thailand,Asia,Thailand,2014.0,,True
+19,Timor-Leste,Asia,Timor-Leste,2017.0,,True
+20,Viet Nam,Asia,Viet Nam,2017.0,,True
+22,Fiji,Oceania,Fiji,2018.0,,True
+23,Kiribati,Oceania,Kiribati,2020.0,,True
+25,Micronesia (Federated States of),Oceania,Micronesia (Federated States of),2018.0,,True
+26,Papua New Guinea,Oceania,Papua New Guinea,2016.0,,True
+27,Samoa,Oceania,Samoa,2018.0,,True
+28,Solomon Islands,Oceania,Solomon Islands,2019.0,,True
+29,Tonga,Oceania,Tonga,2018.0,,True
+30,Vanuatu,Oceania,Vanuatu,2018.0,,True
+33,Armenia,Asia,Armenia,2015.0,,True
+34,Azerbaijan,Asia,Azerbaijan,2015.0,,True
+35,Georgia,Asia,Georgia,2016.0,,True
+36,Kazakhstan,Asia,Kazakhstan,2015.0,,True
+37,Kyrgyzstan,Asia,Kyrgyzstan,2013.0,,True
+38,Mongolia,Asia,Mongolia,2013.0,,True
+39,Tajikistan,Asia,Tajikistan,2018.0,,True
+40,Turkmenistan,Asia,Turkmenistan,2017.0,,True
+41,Uzbekistan,Asia,Uzbekistan,2015.0,,True
+43,Albania,Europe,Albania,2017.0,,True
+44,Bosnia and Herzegovina,Europe,Bosnia and Herzegovina,2017.0,,True
+45,Bulgaria,Europe,Bulgaria,2015.0,,True
+46,Croatia,Europe,Croatia,2017.0,,True
+47,Czechia,Europe,Czechia,2015.0,,True
+48,Hungary,Europe,Hungary,2015.0,,True
+49,North Macedonia,Europe,North Macedonia,2013.0,,True
+50,Montenegro,Europe,Montenegro,2017.0,,True
+51,Poland,Europe,Poland,2015.0,,True
+52,Romania,Europe,Romania,2015.0,,True
+53,Serbia,Europe,Serbia,2015.0,,True
+54,Slovakia,Europe,Slovakia,2015.0,,True
+55,Slovenia,Europe,Slovenia,2017.0,,True
+57,Belarus,Europe,Belarus,2013.0,,True
+61,Republic of Moldova,Europe,Republic of Moldova,2013.0,,True
+62,Russian Federation,Europe,Russian Federation,,no MoU date; status unclear,True
+63,Ukraine,Europe,Ukraine,2017.0,,True
+66,Brunei Darussalam,Asia,Brunei Darussalam,2018.0,,True
+68,Republic of Korea,Asia,Republic of Korea,2018.0,,True
+69,Singapore,Asia,Singapore,2018.0,,True
+72,New Zealand,Oceania,New Zealand,2017.0,,True
+75,Austria,Europe,Austria,,no MoU date; status unclear,True
+77,Cyprus,Europe,Cyprus,2019.0,,True
+82,Greece,Europe,Greece,2018.0,,True
+87,Luxembourg,Europe,Luxembourg,2019.0,,True
+88,Malta,Europe,Malta,2018.0,,True
+91,Portugal,Europe,Portugal,2018.0,,True
+97,Argentina,South America,Argentina,2022.0,,True
+98,Chile,South America,Chile,2018.0,,True
+99,Uruguay,South America,Uruguay,2018.0,,True
+105,Antigua and Barbuda,North America,Antigua and Barbuda,2018.0,,True
+107,Barbados,North America,Barbados,2019.0,,True
+109,Cuba,North America,Cuba,2019.0,,True
+110,Dominica,North America,Dominica,2018.0,,True
+111,Dominican Republic,North America,Dominican Republic,2019.0,,True
+112,Grenada,North America,Grenada,2018.0,,True
+113,Guyana,South America,Guyana,2018.0,,True
+115,Jamaica,North America,Jamaica,2019.0,,True
+118,Suriname,South America,Suriname,2018.0,,True
+119,Trinidad and Tobago,North America,Trinidad and Tobago,2018.0,,True
+121,Bolivia (Plurinational State of),South America,Bolivia (Plurinational State of),2018.0,,True
+122,Ecuador,South America,Ecuador,2018.0,,True
+123,Peru,South America,Peru,2019.0,,True
+126,Costa Rica,North America,Costa Rica,2018.0,,True
+127,El Salvador,North America,El Salvador,2018.0,,True
+129,Honduras,North America,Honduras,2023.0,,True
+131,Nicaragua,North America,Nicaragua,2022.0,,True
+133,Venezuela (Bolivarian Republic of),South America,Venezuela (Bolivarian Republic of),2018.0,,True
+135,Brazil,South America,,,,False
+139,Algeria,Africa,Algeria,2018.0,,True
+140,Bahrain,Asia,Bahrain,2018.0,,True
+141,Egypt,Africa,Egypt,2016.0,,True
+142,Iran (Islamic Republic of),Asia,Iran (Islamic Republic of),2018.0,,True
+143,Iraq,Asia,Iraq,2015.0,,True
+144,Jordan,Asia,Jordan,2023.0,,True
+145,Kuwait,Asia,Kuwait,2018.0,,True
+146,Lebanon,Asia,Lebanon,2017.0,,True
+147,Libya,Africa,Libya,2018.0,,True
+148,Morocco,Africa,Morocco,2017.0,,True
+149,Palestine,Asia,,,,False
+150,Oman,Asia,Oman,2018.0,,True
+151,Qatar,Asia,Qatar,2019.0,,True
+152,Saudi Arabia,Asia,Saudi Arabia,2018.0,,True
+153,Syrian Arab Republic,Asia,Syrian Arab Republic,2022.0,,True
+154,Tunisia,Africa,Tunisia,2018.0,,True
+155,Türkiye,Asia,Türkiye,2015.0,,True
+156,United Arab Emirates,Asia,United Arab Emirates,2018.0,,True
+157,Yemen,Asia,Yemen,2017.0,,True
+160,Afghanistan,Asia,Afghanistan,2023.0,,True
+161,Bangladesh,Asia,Bangladesh,2019.0,,True
+164,Nepal,Asia,Nepal,2017.0,,True
+165,Pakistan,Asia,Pakistan,2013.0,,True
+168,Angola,Africa,Angola,2018.0,,True
+169,Central African Republic,Africa,Central African Republic,2021.0,,True
+170,Congo,Africa,Congo,,no MoU date,True
+171,Democratic Republic of the Congo,Africa,Democratic Republic of the Congo,2021.0,,True
+172,Equatorial Guinea,Africa,Equatorial Guinea,2019.0,,True
+173,Gabon,Africa,Gabon,2018.0,,True
+175,Burundi,Africa,Burundi,2018.0,,True
+176,Comoros,Africa,Comoros,2015.0,,True
+177,Djibouti,Africa,Djibouti,2018.0,,True
+178,Eritrea,Africa,Eritrea,2021.0,,True
+179,Ethiopia,Africa,Ethiopia,2018.0,,True
+180,Kenya,Africa,Kenya,2017.0,,True
+181,Madagascar,Africa,Madagascar,2017.0,,True
+182,Malawi,Africa,Malawi,2022.0,,True
+184,Mozambique,Africa,Mozambique,2018.0,,True
+185,Rwanda,Africa,Rwanda,2018.0,,True
+186,Seychelles,Africa,Seychelles,2018.0,,True
+187,Somalia,Africa,Somalia,2015.0,,True
+189,United Republic of Tanzania,Africa,United Republic of Tanzania,2018.0,,True
+190,Uganda,Africa,Uganda,2018.0,,True
+191,Zambia,Africa,Zambia,2018.0,,True
+193,Botswana,Africa,Botswana,2021.0,,True
+194,Lesotho,Africa,Lesotho,2019.0,,True
+195,Namibia,Africa,Namibia,2018.0,,True
+196,South Africa,Africa,South Africa,2015.0,,True
+198,Zimbabwe,Africa,Zimbabwe,2018.0,,True
+200,Benin,Africa,Benin,2018.0,,True
+201,Burkina Faso,Africa,,,,False
+202,Cameroon,Africa,Cameroon,2015.0,,True
+203,Cabo Verde,Africa,Cabo Verde,2018.0,,True
+204,Chad,Africa,Chad,2018.0,,True
+205,Côte d'Ivoire,Africa,Côte d'Ivoire,2017.0,,True
+206,Gambia,Africa,Gambia,2018.0,,True
+207,Ghana,Africa,Ghana,2018.0,,True
+208,Guinea,Africa,Guinea,2018.0,,True
+209,Guinea-Bissau,Africa,Guinea-Bissau,2021.0,,True
+210,Liberia,Africa,Liberia,2019.0,,True
+211,Mali,Africa,Mali,2019.0,,True
+212,Mauritania,Africa,Mauritania,2018.0,,True
+213,Niger,Africa,Niger,,no MoU date; status unclear,True
+214,Nigeria,Africa,Nigeria,2018.0,,True
+215,Sao Tome and Principe,Africa,,,,False
+216,Senegal,Africa,Senegal,2018.0,,True
+217,Sierra Leone,Africa,Sierra Leone,2018.0,,True
+218,Togo,Africa,Togo,2018.0,,True
+320,Cook Islands,Oceania,Cook Islands,2018.0,,True
+369,Nauru,Oceania,,,,False
+374,Niue,Oceania,Niue,2018.0,,True
+435,South Sudan,Africa,South Sudan,2018.0,,True
+522,Sudan,Africa,Sudan,2018.0,,True

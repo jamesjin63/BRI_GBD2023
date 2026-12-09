@@ -1,0 +1,12 @@
+# GBD Results Tool downloads (obtain from https://vizhub.healthdata.org/gbd-results/)
+data/gbd/*
+!data/gbd/.gitkeep
+# generated outputs
+results/
+# Python / system
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
