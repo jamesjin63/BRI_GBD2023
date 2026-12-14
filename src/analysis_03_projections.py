@@ -85,7 +85,6 @@ for dname, cid in DIS.items():
             tgt = basev * (1 - t["red"])
             row.update(target_base_year=t["base"], target_reduction=t["red"], baseline_value=basev, target_2030=tgt,
                        proj_pct_change_vs_base=(pr["point"][i30] / basev - 1) * 100,
-                       prob_meet_target=float((pr["sims"][:, i30] <= tgt).mean()),
                        observed_pct_change_base_to_2023=(val[-1] / basev - 1) * 100)
             # rho sensitivity
             for rr in [0.0, 1.0]:
@@ -112,55 +111,7 @@ for dname, cid in DIS.items():
 
 summ = pd.DataFrame(summary)
 bt = pd.DataFrame(backtest)
-summ.to_csv(OUT + "/03_projection_summary.csv", index=False)
-bt.to_csv(OUT + "/03_projection_backtest.csv", index=False)
+summ.to_csv(OUT + "/A3_projection_summary.csv", index=False)
+bt.to_csv(OUT + "/A3_projection_backtest.csv", index=False)
 ser = pd.DataFrame(series_out)
-ser.to_csv(OUT + "/03_projection_series.csv", index=False)
-
-# ----------------------------------------------------------------- figures
-def panel(ax, dname, letter, tgt=None):
-    o = ser[(ser.disease == dname) & (ser.model == "Observed")]
-    ax.fill_between(o.year, o.lo, o.hi, color="#9e9e9e", alpha=0.35, lw=0)
-    ax.plot(o.year, o.proj, color="black", lw=1.6, label="Observed (95% UI)")
-    cols = {"Full period (1990–2023)": ("#c0392b", "--"), "Recent decade (2014–2023)": ("#1e8449", ":")}
-    for m, (c, ls) in cols.items():
-        p = ser[(ser.disease == dname) & (ser.model == m)]
-        p0 = pd.concat([o[o.year == 2023].assign(lo=o[o.year == 2023].proj, hi=o[o.year == 2023].proj), p])
-        ax.plot(p0.year, p0.proj, color=c, ls=ls, lw=1.8, label=f"{m} projection")
-        ax.fill_between(p.year, p.lo, p.hi, color=c, alpha=0.15, lw=0)
-    if tgt is not None:
-        t = TARGETS[dname]
-        basev = o[o.year == t["base"]].proj.iloc[0]
-        ax.plot([t["base"], 2030], [basev, basev * (1 - t["red"])], color="#555555", ls="-.", lw=1.2,
-                label="Disease-specific 2030 target path")
-        ax.text(2029.6, basev * (1 - t["red"]), f"{int(t['red']*100)}% reduction\nvs {t['base']}", ha="right", va="bottom", fontsize=8, color="#555555")
-        ax.scatter([2030], [basev * (1 - t["red"])], marker="*", s=90, color="#555555", zorder=5)
-    ax.set_xlim(1990, 2030.5)
-    ax.set_ylim(bottom=0)
-    ax.set_xlabel("Year")
-    ax.set_ylabel("ASIR (per 100 000)")
-    ax.text(-0.13, 1.04, letter, transform=ax.transAxes, fontsize=13, fontweight="bold")
-    ax.set_title(dname, fontsize=10)
-    ax.spines[["top", "right"]].set_visible(False)
-
-
-plt.rcParams.update({**FONT, "font.size": 9})
-fig, axes = plt.subplots(1, 3, figsize=(13, 4.2))
-for ax, (dn, lt) in zip(axes, [("HIV/AIDS", "a"), ("Tuberculosis", "b"), ("Malaria", "c")]):
-    panel(ax, dn, lt, tgt=True)
-h, l = axes[0].get_legend_handles_labels()
-fig.legend(h, l, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, -0.04))
-fig.tight_layout(rect=(0, 0.07, 1, 1))
-fig.savefig(FIG + "/Fig7_Projection_HIV_TB_Malaria.pdf", bbox_inches="tight")
-fig.savefig(FIG + "/Fig7_Projection_HIV_TB_Malaria.png", dpi=200, bbox_inches="tight")
-
-fig, axes = plt.subplots(1, 2, figsize=(9, 4.2))
-for ax, (dn, lt) in zip(axes, [("Measles", "a"), ("Acute hepatitis", "b")]):
-    panel(ax, dn, lt, tgt=None)
-h, l = axes[0].get_legend_handles_labels()
-fig.legend(h, l, loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.04))
-fig.tight_layout(rect=(0, 0.08, 1, 1))
-fig.savefig(FIG + "/SuppFig_Projection_Measles_AcuteHepatitis.pdf", bbox_inches="tight")
-fig.savefig(FIG + "/SuppFig_Projection_Measles_AcuteHepatitis.png", dpi=200, bbox_inches="tight")
-
-print("03_projections: done")
+ser.to_csv(OUT + "/A3_projection_series.csv", index=False)

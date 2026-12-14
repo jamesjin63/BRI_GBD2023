@@ -1,67 +1,67 @@
-# Infectious disease burden in Belt and Road Initiative countries, 1990-2023 (GBD 2023)
+# Infectious disease burden in Belt and Road countries, 1990–2023
 
-Analysis code and derived data for *Infectious Disease Burden and Uneven Progress Towards SDG 3.3 Across Belt and Road Countries, 1990-2023*.
+Analysis code and selected derived data for *Infectious Disease Burden and Uneven Progress Towards SDG 3.3 Across Belt and Road Countries, 1990–2023*.
 
-## Purpose
+The R1 analysis follows a fixed set of 151 GBD locations and compares them with the other 53 locations. We estimate the non-BRI comparator directly from age-specific observations. Global rates use the sum of the two groups' counts and populations across 18 age groups. The historical classification describes the study populations and does not identify the effect of joining the initiative.
 
-This research describes the burden of communicable diseases in the countries participating in the Belt and Road Initiative from 1990 to 2023, compares it with non-BRI locations, examines regional, national and sociodemographic differences, and assesses how far incidence of HIV/AIDS, tuberculosis and malaria is from the 2030 targets related to SDG 3.3 if past trends continue.
+## Check the archived results
 
-## Study
-
-The study aggregates Global Burden of Disease (GBD) 2023 estimates for five Level 2 communicable disease groups across 151 GBD locations participating in the Belt and Road Initiative (BRI), six BRI regions and non-BRI locations, and analyses:
-
-- joinpoint average annual percentage changes (AAPCs) of age-standardised incidence, prevalence, mortality and DALY rates, and comparison of BRI with non-BRI and global estimates on a common age standard;
-- country-level period-specific APCs, country-by-country changes in trend direction and empirically identified joinpoints, including analyses excluding COVID-19 and upper respiratory infections;
-- associations with the Socio-demographic Index (SDI);
-- illustrative 2030 incidence trajectories for HIV/AIDS, tuberculosis and malaria against disease-specific targets, with back-testing;
-- uncertainty-interval checks, separate Level 2 / Level 3 rankings, Table 1 and Figures 4, 5 and 7.
-
-## Data
-
-Derived data constructed for this study (BRI location list, cause hierarchy and composite estimates for the BRI aggregate, BRI regions and countries) are provided in `data/core/`.
-
-GBD 2023 estimates that can be downloaded directly are **not** included. Download them from the GBD Results Tool, https://vizhub.healthdata.org/gbd-results/, and the SDI from GHDx, and place the files in `data/gbd/`. The exact download settings are listed in [`data/README.md`](data/README.md).
-
-## Requirements
-
-Python 3.10 with the packages in `requirements.txt`:
+From the repository root, Python 3.10 can check the location sets, annual totals, interval ordering, endpoint changes, rate ratios, reversals and projected changes without installing packages or downloading data.
 
 ```bash
-pip install -r requirements.txt
+python verify.py
 ```
 
-## Usage
+The archived series in [Supplementary Table 22b](data/derived/SuppTable22b_BRI_nonBRI_series.csv) contains four outcomes for every year from 1990 to 2023. These are the expected results.
+
+| Age-standardised rate | Change in BRI locations | BRI / non-BRI in 2023 |
+|---|---:|---:|
+| Incidence | +25.69% | 0.99 |
+| Prevalence | −23.81% | 1.24 |
+| Mortality | −52.15% | 1.58 |
+| DALYs | −56.23% | 1.88 |
+
+## Refit trends and draw Figure 1
+
+Use Python 3.10 and a virtual environment. This example uses only the archived data. It refits 12 joinpoint models, checks their AAPCs and conditional 95% confidence intervals against Table 22a, and draws the four panels of Figure 1.
 
 ```bash
-python run.py
+python -m pip install -r requirements.txt
+python run.py --example --output-dir example_results
 ```
 
-Options: `--data-dir` (default `data/`), `--output-dir` (default `results/`) and `--skip-prepare` to reuse previously prepared data. A full run takes a few minutes.
+The example writes trend estimates under `tables/`, PDF and PNG plots under `figures/` and source data under `source_data/`. It does not reconstruct the annual estimates from individual countries.
 
-| Step | Script | Main outputs (`results/tables`, `results/figures`) |
+## Run the analysis with GBD inputs
+
+Follow the [input specifications](data/README.md) before running this workflow. Use a fresh output directory. Keep the source files separate from generated results.
+
+```bash
+python run.py --data-dir data --output-dir results
+python verify.py --results results
+```
+
+Use `--skip-prepare` only when the same output directory already contains the three prepared files for the same input release. The non-BRI inputs and regional validation files are still required. The final check compares seven tables with their archived values. Different releases of the source estimates can change the results.
+
+| Stage | Scripts in src | Principal outputs |
 |---|---|---|
-| Data preparation | `src/prepare_data.py` | `results/prepared/` |
-| Trends and comparators | `src/analysis_01_trends.py` | `01_joinpoint_AAPC_L1L2_8regions.csv`, `01_BRI_vs_nonBRI_*.csv`, `01_validation_*.csv`, `01_prevalence_combination_bounds.csv`, `01_ASIR_excl_URI_COVID_*.csv` |
-| Country-level analyses | `src/analysis_02_country.py` | `02_country_period_APC_ASIR.csv`, `02_reversal_crosstab.csv`, `02_BRI_joinpoints_ASIR_L2.csv`, `02_country_joinpoints_RespTB_ASIR.csv`, `02_SDI_*.csv`, `02_country_ASIR_excl_URI_COVID_2023.csv`, `02_country_list_with_GFDC_status.csv`, `02_country_set_sensitivity.csv` |
-| Projections | `src/analysis_03_projections.py` | `03_projection_*.csv`; `Fig7_Projection_HIV_TB_Malaria`, `SuppFig_Projection_Measles_AcuteHepatitis` |
-| Uncertainty, rankings, Table 1 | `src/analysis_04_uncertainty_rankings_table1.py` | `04_UI_*.csv`, `04_rankings_*.csv`, `Table1.csv/.xlsx`; `Fig4_RankFlow_L2_L3_ASIR`, `SuppFig_RankFlow_L2_L3_{ASPR,ASMR,ASDR}` |
-| Period-specific APC heatmap | `src/analysis_05_heatmap.py` | `05_heatmap_data_3periods.csv`; `Fig5_Heatmap_APC_3periods_L2_ASIR` |
+| Preparation | prepare_data.py | Regional and country parquet files and SDI series |
+| Trends, countries, projections | analysis_01 through analysis_03 | Joinpoints, period APCs, exclusions, SDI, ASIR scenarios and back-tests |
+| Intervals and rankings | analysis_04 and analysis_05 | Cause-level interval checks, separate L2 and L3 rankings and three-period heatmap data |
+| Direct comparison | nonbri53.py, simulate53.py, check53.py, location53.py, update53.py | Direct annual estimates, simulation, age holdout, country table, final Table 1 estimates |
+| Additional analyses | analysis_06_validation.py | Global and regional validation, interval calibration, six alternative location sets, COVID-19 checks, alternative incidence measures |
+| Tables and figures | tables.py, figures.py | Table 1a–d, 52 supplementary tables and workbook, up to seven figures and 19 supplementary figures with source data |
 
-Steps 01, 02 and 04 also write `0N_summary.json` files with the key numbers reported in the paper.
+Read the final tables from `results/tables/Table1[a-d]*.csv` and `results/supplementary_tables/SupplementaryTables_All.xlsx`. The workbook has an index and sheets named S1 through S31 with subletters where needed. `Table1_base.csv` is an intermediate file. `tables/validation53/direct_vs_prior.csv` retains the earlier subtraction approach only for comparison. The QC report is `results/qc/qc_analysis.csv`.
 
-## Methods notes
+## Interpretation and limits
 
-- **Joinpoint regression.** Continuous piecewise log-linear model of ln(ASR) on calendar year, implemented in `src/common.py`: grid search over integer joinpoints (at least 3 years from either end and between joinpoints), at most 3 joinpoints, number selected by BIC. The AAPC is the length-weighted mean of segment slopes, with a t-based 95% CI conditional on the selected joinpoints; it does not include GBD uncertainty.
-- **Age standardisation.** GBD world standard population collapsed to 18 age groups (85+ = 85-89 + 90-94 + 95+).
-- **Non-BRI estimates.** Global minus BRI age-specific counts and populations, standardised in the same way. Non-BRI prevalence is approximate because the global composite prevalence is combined at the global level.
-- **Projections.** Log-linear regression of ln(ASIR) on year over 1990-2023 and 2014-2023. Residual variance is inflated by (1+ρ)/(1−ρ) for lag-1 autocorrelation. GBD input uncertainty is propagated with 2000 simulated series (year-to-year correlation 0.9; 0 and 1 in sensitivity analyses). These are conditional extrapolations, not forecasts.
-- **Country-set sensitivity analyses.** Subset ASRs are approximated by scaling the BRI ASR by the ratio of population-weighted mean country ASRs, because country-level age-specific counts are not part of the analytical dataset.
-- **Reproducibility.** Random seeds are fixed in the scripts. Monte Carlo results may differ in the last digit across library versions.
+- Incidence counts episodes. Multiple episodes per person-year can produce rates above 100,000. The additive outcomes sum five Level 2 groups. Composite prevalence combines probabilities within each age stratum under an independence assumption. DALYs are summed directly.
+- Joinpoints are chosen by BIC on a grid of integer years with at most three breaks. The historical 2013 boundary is used separately for period summaries. SDI quintiles use all 204 locations in 2023, excluding the Global row.
+- The primary non-BRI simulation uses 1,000 draws. Endpoint analyses include 5,000 draws and correlated errors. Marginal uncertainty intervals do not identify the joint posterior. Calibration and holdout tests assess assumptions about dependence. African Union reconstruction covers only neglected tropical diseases and malaria.
+- The 1990–2023 and 2014–2023 extrapolations are conditional scenarios. Figure 7 applies relative reductions to age-standardised rates. Table 26d distinguishes HIV counts from rates per uninfected population. Tuberculosis excludes HIV-associated cases and the malaria denominator is total population. The comparisons cannot establish formal SDG attainment. See Table 26e for undercoverage in the recent HIV models.
+- The workflow starts with the derived composite inputs in `data/core/`. It does not regenerate the original upstream BRI simulations or obtain GBD posterior draws. Published summaries are provided separately from user-supplied GBD extracts. Map figures require an additional polygon file.
 
-## License
+## Attribution
 
-The code is released under the MIT License (see `LICENSE`). The derived estimates in `data/core/` are based on GBD 2023 results and are provided for non-commercial use in line with the IHME Free-of-Charge Non-commercial User Agreement; GBD data downloaded by users remain subject to that agreement.
-
-## Citation
-
-Please cite the paper and the GBD 2023 data source (Institute for Health Metrics and Evaluation, GBD Results Tool).
+Please cite the study and the Institute for Health Metrics and Evaluation, GBD 2023, [GBD Results Tool](https://vizhub.healthdata.org/gbd-results/). The [MIT License](LICENSE) covers the analysis code. Source data and derived estimates remain subject to the applicable provider terms.

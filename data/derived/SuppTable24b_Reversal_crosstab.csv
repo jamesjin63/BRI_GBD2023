@@ -1,0 +1,33 @@
+﻿series,p1,p2,criterion,n,declining_p1,increasing_p2,reversed_dec_to_inc,reversed_pct,median_apc_p1,median_apc_p2
+Resp+TB,1990-2013,2013-2023,point estimate,151,139,150,138,91.39,-0.08,5.23
+Resp+TB,1990-2013,2013-2023,95% CI excludes 0,151,121,149,119,78.81,-0.08,5.23
+Resp+TB,1990-2013,2013-2019,point estimate,151,139,26,25,16.56,-0.08,-0.1
+Resp+TB,1990-2013,2013-2019,95% CI excludes 0,151,121,20,18,11.92,-0.08,-0.1
+Resp+TB excl. COVID-19,1990-2013,2013-2023,point estimate,151,139,35,34,22.52,-0.08,-0.05
+Resp+TB excl. COVID-19,1990-2013,2013-2023,95% CI excludes 0,151,121,23,20,13.25,-0.08,-0.05
+Resp+TB excl. COVID-19,1990-2013,2013-2019,point estimate,151,139,26,25,16.56,-0.08,-0.1
+Resp+TB excl. COVID-19,1990-2013,2013-2019,95% CI excludes 0,151,121,20,18,11.92,-0.08,-0.1
+NTD+malaria,1990-2013,2013-2023,point estimate,151,111,67,54,35.76,-1.33,-0.76
+NTD+malaria,1990-2013,2013-2023,95% CI excludes 0,151,90,32,20,13.25,-1.33,-0.76
+NTD+malaria,1990-2013,2013-2019,point estimate,151,111,73,54,35.76,-1.33,-0.21
+NTD+malaria,1990-2013,2013-2019,95% CI excludes 0,151,90,25,14,9.27,-1.33,-0.21
+Enteric,1990-2013,2013-2023,point estimate,151,108,33,21,13.91,-0.8,-1.93
+Enteric,1990-2013,2013-2023,95% CI excludes 0,151,100,16,9,5.96,-0.8,-1.93
+Enteric,1990-2013,2013-2019,point estimate,151,108,15,9,5.96,-0.8,-2.96
+Enteric,1990-2013,2013-2019,95% CI excludes 0,151,100,15,7,4.64,-0.8,-2.96
+HIV/STI,1990-2013,2013-2023,point estimate,151,97,26,17,11.26,-0.04,-0.15
+HIV/STI,1990-2013,2013-2023,95% CI excludes 0,151,87,11,7,4.64,-0.04,-0.15
+HIV/STI,1990-2013,2013-2019,point estimate,151,97,26,18,11.92,-0.04,-0.19
+HIV/STI,1990-2013,2013-2019,95% CI excludes 0,151,87,11,6,3.97,-0.04,-0.19
+Other inf.,1990-2013,2013-2023,point estimate,151,148,15,15,9.93,-1.12,-0.7
+Other inf.,1990-2013,2013-2023,95% CI excludes 0,151,146,3,3,1.99,-1.12,-0.7
+Other inf.,1990-2013,2013-2019,point estimate,151,148,23,23,15.23,-1.12,-0.73
+Other inf.,1990-2013,2013-2019,95% CI excludes 0,151,146,14,13,8.61,-1.12,-0.73
+All communicable,1990-2013,2013-2023,point estimate,151,129,150,128,84.77,-0.29,3.3
+All communicable,1990-2013,2013-2023,95% CI excludes 0,151,121,139,111,73.51,-0.29,3.3
+All communicable,1990-2013,2013-2019,point estimate,151,129,14,11,7.28,-0.29,-0.53
+All communicable,1990-2013,2013-2019,95% CI excludes 0,151,121,8,6,3.97,-0.29,-0.53
+All communicable excl. URI & COVID-19,1990-2013,2013-2023,point estimate,151,123,22,17,11.26,-0.82,-1.44
+All communicable excl. URI & COVID-19,1990-2013,2013-2023,95% CI excludes 0,151,114,14,9,5.96,-0.82,-1.44
+All communicable excl. URI & COVID-19,1990-2013,2013-2019,point estimate,151,123,15,11,7.28,-0.82,-2.18
+All communicable excl. URI & COVID-19,1990-2013,2013-2019,95% CI excludes 0,151,114,9,4,2.65,-0.82,-2.18

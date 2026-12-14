@@ -1,5 +1,4 @@
-"""Joinpoint AAPCs for Level 1/2 series in Global, the BRI aggregate and six BRI regions; BRI versus
-non-BRI and global comparison on a common 18-group standard; validation of the age standardisation
+"""Joinpoint AAPCs for Level 1/2 series in Global, the BRI aggregate and six BRI regions;  validation of the age standardisation
 and cause additivity; prevalence combination bounds; incidence excluding upper respiratory
 infections and COVID-19."""
 import json
@@ -10,7 +9,9 @@ import pandas as pd
 from common import *
 
 r8 = load_r8()
-both = r8[r8.sex_id == 3]
+both = r8[r8.sex_id == 3].copy()
+for key in ("location_name","measure_name","metric_name","age_name"):
+    both[key] = both[key].astype("category")
 REG = ["Global", "BRI (synthetic)", "Asia (synthetic)", "Africa (synthetic)", "Europe (synthetic)",
        "North America (synthetic)", "South America (synthetic)", "Oceania (synthetic)"]
 YEARS = list(range(1990, 2024))
@@ -47,7 +48,7 @@ for loc in REG:
                              n_joinpoints=jp["k"], joinpoints=",".join(str(int(k)) for k in jp["knots"]),
                              segment_apcs=segs, sign_agrees_with_change=np.sign(a) == np.sign(chg)))
 jp_df = pd.DataFrame(rows)
-jp_df.to_csv(OUT + "/01_joinpoint_AAPC_L1L2_8regions.csv", index=False)
+jp_df.to_csv(OUT + "/A1_joinpoint_AAPC_L1L2_8regions.csv", index=False)
 res["n_series"] = len(jp_df)
 res["aapc_sign_differs_from_change"] = jp_df.loc[~jp_df.sign_agrees_with_change, ["location", "cause", "metric", "change_pct", "aapc", "aapc_lo", "aapc_hi"]].round(2).to_dict("records")
 
@@ -64,47 +65,6 @@ def asr_from(num, pop):
     return float((r * W18).sum())
 
 
-cmp_rows = []
-for m, lab in MEASURES:
-    for cid in [9999]:
-        for yr in YEARS:
-            gn, gr = age_table("Global", m, cid, yr)
-            bn, br = age_table("BRI (synthetic)", m, cid, yr)
-            gpop = {a: gn[a] / gr[a] * 1e5 for a in AGES18}
-            bpop = {a: bn[a] / br[a] * 1e5 for a in AGES18}
-            npop = {a: gpop[a] - bpop[a] for a in AGES18}
-            nn = {a: gn[a] - bn[a] for a in AGES18}
-            g18 = asr_from(gn, gpop)
-            b18 = asr_from(bn, bpop)
-            n18 = asr_from(nn, npop)
-            gofficial = both[(both.location_name == "Global") & (both.measure_name == m) & (both.cause_id == cid)
-                             & (both.year == yr) & (both.age_name == "Age-standardized")].val.iloc[0]
-            cmp_rows.append(dict(metric=lab, year=yr, global_official=gofficial, global_18grp=g18, bri=b18, nonbri=n18,
-                                 bri_count=sum(bn[a] for a in AGES18), global_count=sum(gn[a] for a in AGES18),
-                                 bri_pop=sum(bpop.values()), global_pop=sum(gpop.values())))
-cmp = pd.DataFrame(cmp_rows)
-cmp["nonbri_count"] = cmp.global_count - cmp.bri_count
-cmp["bri_share_count"] = cmp.bri_count / cmp.global_count * 100
-cmp["bri_share_pop"] = cmp.bri_pop / cmp.global_pop * 100
-cmp["ratio_bri_nonbri"] = cmp.bri / cmp.nonbri
-cmp["ratio_bri_global18"] = cmp.bri / cmp.global_18grp
-cmp["ratio_bri_globalofficial"] = cmp.bri / cmp.global_official
-cmp.to_csv(OUT + "/01_BRI_vs_nonBRI_global18_series.csv", index=False)
-# trends for non-BRI and global18
-tr = []
-for lab in ["ASIR", "ASPR", "ASMR", "ASDR"]:
-    c = cmp[cmp.metric == lab].sort_values("year")
-    for col in ["global_official", "global_18grp", "bri", "nonbri"]:
-        jp = joinpoint(c.year.values, c[col].values)
-        a = aapc(jp, 1990, 2023)
-        tr.append(dict(metric=lab, series=col, v1990=c[col].iloc[0], v2023=c[col].iloc[-1],
-                       change=(c[col].iloc[-1] / c[col].iloc[0] - 1) * 100, aapc=a[0], lo=a[1], hi=a[2],
-                       joinpoints=",".join(str(int(k)) for k in jp["knots"])))
-tr = pd.DataFrame(tr)
-tr.to_csv(OUT + "/01_BRI_vs_nonBRI_trends.csv", index=False)
-res["cmp_1990_2023"] = cmp[cmp.year.isin([1990, 2023])].round(3).to_dict("records")
-res["cmp_trends"] = tr.round(3).to_dict("records")
-
 # ---------- 3. reconstruction validation: Global L2 (official ASR) vs 18-group reconstruction
 val = []
 for m, lab in MEASURES:
@@ -117,12 +77,13 @@ for m, lab in MEASURES:
             val.append(dict(metric=lab, cause=L2_SHORT[cname], year=yr, official=off, reconstructed=rec,
                             pct_diff=(rec / off - 1) * 100))
 val = pd.DataFrame(val)
-val.to_csv(OUT + "/01_validation_global_L2_official_vs_18group.csv", index=False)
+val.to_csv(OUT + "/A1_validation_global_L2_official_vs_18group.csv", index=False)
 res["validation_summary"] = val.groupby("metric").pct_diff.agg(["mean", "min", "max", lambda x: np.mean(np.abs(x))]).round(2).to_dict("index")
 
 # additivity: sum of Level 3 counts vs Level 2 count (Global and BRI, 1990 and 2023)
 add = []
 h = cause_hierarchy()
+h.to_csv(OUT + "/Cause_hierarchy_L1L2L3_corrected.csv", index=False)
 for loc in ["Global", "BRI (synthetic)"]:
     for m, lab in MEASURES:
         for yr in [1990, 2023]:
@@ -135,7 +96,7 @@ for loc in ["Global", "BRI (synthetic)"]:
                 add.append(dict(location=loc.replace(" (synthetic)", ""), metric=lab, year=yr, l2=cid,
                                 sumL3=s3, L2=s2, ratio=s3 / s2))
 add = pd.DataFrame(add)
-add.to_csv(OUT + "/01_validation_L3_to_L2_additivity.csv", index=False)
+add.to_csv(OUT + "/A1_validation_L3_to_L2_additivity.csv", index=False)
 res["additivity"] = add.groupby(["location", "metric"]).ratio.agg(["min", "max"]).round(4).reset_index().to_dict("records")
 
 # L1 vs sum of L2 (BRI) to document composite construction
@@ -167,7 +128,7 @@ for col in ["main", "lower_bound", "upper_bound"]:
     res[f"prev_bounds_{col}"] = dict(v1990=round(pb[col].iloc[0], 1), v2023=round(pb[col].iloc[-1], 1),
                                      change=round((pb[col].iloc[-1] / pb[col].iloc[0] - 1) * 100, 2),
                                      aapc=round(a[0], 2), lo=round(a[1], 2), hi=round(a[2], 2))
-pb.to_csv(OUT + "/01_prevalence_combination_bounds.csv", index=False)
+pb.to_csv(OUT + "/A1_prevalence_combination_bounds.csv", index=False)
 
 # ---------- 4. incidence excluding URI (328) and COVID-19 (1048)
 inc = []
@@ -181,7 +142,7 @@ for loc in REG:
         inc.append(dict(location=loc.replace(" (synthetic)", ""), year=yr, total=tot, uri=uri, covid=cov,
                         excl_uri_covid=tot - uri - cov, excl_covid=tot - cov))
 inc = pd.DataFrame(inc)
-inc.to_csv(OUT + "/01_ASIR_excl_URI_COVID_series.csv", index=False)
+inc.to_csv(OUT + "/A1_ASIR_excl_URI_COVID_series.csv", index=False)
 irows = []
 for loc, g in inc.groupby("location", sort=False):
     g = g.sort_values("year")
@@ -194,8 +155,8 @@ for loc, g in inc.groupby("location", sort=False):
                           share_uri_covid_2023=(g.uri.iloc[-1] + g.covid.iloc[-1]) / g.total.iloc[-1] * 100,
                           share_uri_2023=g.uri.iloc[-1] / g.total.iloc[-1] * 100))
 irows = pd.DataFrame(irows)
-irows.to_csv(OUT + "/01_ASIR_excl_URI_COVID_trends.csv", index=False)
+irows.to_csv(OUT + "/A1_ASIR_excl_URI_COVID_trends.csv", index=False)
 res["inc_excl"] = irows.round(2).to_dict("records")
 
-json.dump(res, open(OUT + "/01_summary.json", "w"), indent=1, default=float)
+json.dump(res, open(OUT + "/A1_summary.json", "w"), indent=1, default=float)
 print("01_trends: done")

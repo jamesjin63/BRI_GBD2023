@@ -37,7 +37,7 @@ for (lid, lname), g in piv.groupby(["location_id", "location_name"]):
             apc, lo, hi, pv = apc_loglin(x.year.values, v)
             rows.append(dict(location_id=lid, location=lname, series=s, period=p, apc=apc, lo=lo, hi=hi))
 cp = pd.DataFrame(rows)
-cp.to_csv(OUT + "/02_country_period_APC_ASIR.csv", index=False)
+cp.to_csv(OUT + "/A2_country_period_APC_ASIR.csv", index=False)
 
 
 def crosstab(series, p1, p2, sig=False):
@@ -64,7 +64,7 @@ for s in SERIES:
         for sig in [False, True]:
             ct.append(crosstab(s, "1990-2013", p2, sig))
 ct = pd.DataFrame(ct)
-ct.to_csv(OUT + "/02_reversal_crosstab.csv", index=False)
+ct.to_csv(OUT + "/A2_reversal_crosstab.csv", index=False)
 res["crosstab"] = ct.to_dict("records")
 
 # NTD+malaria extremes 2013-2019 and 2013-2023
@@ -96,7 +96,7 @@ for s, col in SERIES.items():
     jrows.append(dict(series=s, joinpoints=",".join(str(int(k)) for k in jp["knots"]), segments=segs,
                       aapc_1990_2023=fmt(*a[:3]), aapc_1990_2019=fmt(*a19[:3])))
 jrows = pd.DataFrame(jrows)
-jrows.to_csv(OUT + "/02_BRI_joinpoints_ASIR_L2.csv", index=False)
+jrows.to_csv(OUT + "/A2_BRI_joinpoints_ASIR_L2.csv", index=False)
 res["bri_joinpoints"] = jrows.to_dict("records")
 
 # count of countries whose Resp+TB joinpoint model places a joinpoint in 2012-2014 vs 2018-2020
@@ -111,7 +111,7 @@ res["country_resp_joinpoints"] = dict(
     any_2012_2014=int(jp_c.knots.apply(lambda k: any(2012 <= x <= 2014 for x in k)).sum()),
     any_2018_2020=int(jp_c.knots.apply(lambda k: any(2018 <= x <= 2020 for x in k)).sum()),
     last_jp_hist=jp_c.knots.apply(lambda k: k[-1] if k else None).value_counts().sort_index().to_dict())
-jp_c.to_csv(OUT + "/02_country_joinpoints_RespTB_ASIR.csv", index=False)
+jp_c.to_csv(OUT + "/A2_country_joinpoints_RespTB_ASIR.csv", index=False)
 
 # ----------------------------------------------------------------- 3. SDI quintiles, ratios
 sdi = load_sdi()
@@ -123,15 +123,16 @@ s4 = s4.merge(sdi, on="location_id").merge(locs[["location_id", "location_name",
 s4 = s4.rename(columns={"Incidence": "ASIR", "Prevalence": "ASPR", "Deaths": "ASMR", "DALYs": "ASDR",
                         "region": "region_RBI"})
 # quintile cut-offs: SDI quintile boundaries across all 204 GBD countries and territories in 2023
-all204 = d[(d.level == 1) & (d.year == 2023)].location_id.unique()
+all204 = d[(d.level == 1) & (d.year == 2023) & (d.location_id != 1)].location_id.unique()
 sall = sdi[sdi.location_id.isin(all204)]
+assert len(sall) == sall.location_id.nunique() == len(all204) == 204
 qcuts = np.quantile(sall.sdi, [0.2, 0.4, 0.6, 0.8])
 labels = ["Low", "Low-middle", "Middle", "High-middle", "High"]
 s4["sdi_quintile"] = pd.cut(s4.sdi, [-1] + list(qcuts) + [2], labels=labels)
 s4["sdi_tertile"] = pd.qcut(s4.sdi, 3, labels=["Low", "Middle", "High"])
 qtab = s4.groupby("sdi_quintile", observed=False)[["ASIR", "ASPR", "ASMR", "ASDR"]].median()
 qtab["n"] = s4.groupby("sdi_quintile", observed=False).size()
-qtab.to_csv(OUT + "/02_SDI_quintile_medians.csv")
+qtab.to_csv(OUT + "/A2_SDI_quintile_medians.csv")
 res["sdi_quintile_cuts"] = qcuts.round(4).tolist()
 res["sdi_quintile_medians"] = qtab.round(2).reset_index().astype({"sdi_quintile": str}).to_dict("records")
 corr = {}
@@ -150,7 +151,7 @@ for grp, col in [("quintile", "sdi_quintile"), ("tertile", "sdi_tertile")]:
     lo_, hi_ = med.index[0], med.index[-1]
     ratio[grp] = {k: round(med.loc[lo_, k] / med.loc[hi_, k], 2) for k in med.columns}
 res["low_high_ratios"] = ratio
-s4.to_csv(OUT + "/02_SDI_country_table.csv", index=False)
+s4.to_csv(OUT + "/A2_SDI_country_table.csv", index=False)
 
 # ----------------------------------------------------------------- 4. country ASIR excl. URI & COVID: SDI and deciles
 x23 = piv[piv.year == 2023][["location_id", "location_name", 9999, "L1_excl_uri_covid"]].merge(s4[["location_id", "sdi", "region_RBI"]], on="location_id")
@@ -168,7 +169,7 @@ res["asir_excl_country"] = dict(r_total=round(r1, 3), p_total=p1, r_excl=round(r
                                 africa_median=round(x23[x23.region_RBI == "Africa"].L1_excl_uri_covid.median(), 1),
                                 other_median=round(x23[x23.region_RBI != "Africa"].L1_excl_uri_covid.median(), 1),
                                 hi_inc_examples=x23[x23.location_name.isin(["New Zealand", "Republic of Korea", "Singapore", "Qatar"])][["location_name", "dec_total", "dec_excl"]].values.tolist())
-x23.to_csv(OUT + "/02_country_ASIR_excl_URI_COVID_2023.csv", index=False)
+x23.to_csv(OUT + "/A2_country_ASIR_excl_URI_COVID_2023.csv", index=False)
 
 # ----------------------------------------------------------------- 5. country-set sensitivity
 gf = pd.read_csv(CORE / "gfdc_bri_list.csv").rename(columns={"gfdc_country": "country"})
@@ -176,7 +177,7 @@ gf["country"] = gf.country.replace({"Bolivia": "Bolivia (Plurinational State of)
 lst = bri.merge(gf, left_on="location_name", right_on="country", how="left")
 loc_names = d[["location_id", "location_name"]].drop_duplicates()
 not_ours = gf[~gf.country.isin(bri.location_name)].merge(loc_names, left_on="country", right_on="location_name", how="left")
-lst.to_csv(OUT + "/02_country_list_with_GFDC_status.csv", index=False)
+lst.to_csv(OUT + "/A2_country_list_with_GFDC_status.csv", index=False)
 res["not_in_gfdc"] = lst[lst.country.isna()].location_name.tolist()
 res["gfdc_not_in_ours"] = not_ours[["country", "mou_year", "location_id"]].values.tolist()
 res["undated_in_ours"] = lst[lst.country.notna() & lst.mou_year.isna()].location_name.tolist()
@@ -212,8 +213,8 @@ for name, S in sets.items():
         sens.append(dict(set=name, n=len(S), metric=lab, asr_1990=vals[1990], asr_2023=vals[2023],
                          change=(vals[2023] / vals[1990] - 1) * 100))
 sens = pd.DataFrame(sens)
-sens.to_csv(OUT + "/02_country_set_sensitivity.csv", index=False)
+sens.to_csv(OUT + "/A2_country_set_sensitivity.csv", index=False)
 res["country_set_sensitivity"] = sens.round(2).to_dict("records")
 
-json.dump(res, open(OUT + "/02_summary.json", "w"), indent=1, default=str)
+json.dump(res, open(OUT + "/A2_summary.json", "w"), indent=1, default=str)
 print("02_country: done")
