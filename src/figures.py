@@ -66,9 +66,9 @@ if want("Fig1"):
         handles=[
             Line2D([], [], color=GROUP_COLOR[n], ls=q, lw=2, label=t)
             for n, q, t in [
-                ("BRI", "-", "BRI (151 locations)"),
-                ("Non-BRI", (0, (4, 2)), "Non-BRI (53 locations)"),
-                ("Global", (0, (1, 1.2)), "Global (204 locations)"),
+                ("BRI", "-", "BRI (157 locations)"),
+                ("Non-BRI", (0, (4, 2)), "Non-BRI (46 locations)"),
+                ("Global", (0, (1, 1.2)), "Global (203 locations)"),
             ]
         ],
         loc="lower center",
@@ -89,8 +89,7 @@ elif any(want(k) for k in ("Fig2", "Supp2", "Supp3", "Supp4")):
         mp.region.isin(["Trinidad", "Tobago"]), "location_id"
     ] = tid  # the original base layer lacked this identifier
     assert set(t1.location_id) <= set(mp.location_id.dropna())
-    # The China layer contains the Taiwan polygon (1-483). Geometry and drawing order are kept; the fill uses the GBD estimate for Taiwan (location 8).
-    mp.loc[(mp.region == "China") & (mp.group == "1-483"), "location_id"] = 8
+    mp.loc[mp.region == "China", "location_id"] = 6
     PG = [
         (i, r == "China", q[["long", "lat"]].to_numpy())
         for (i, r, _), q in mp.sort_values("order", kind="stable").groupby(
@@ -156,7 +155,7 @@ elif any(want(k) for k in ("Fig2", "Supp2", "Supp3", "Supp4")):
             bbox_to_anchor=(-0.02, 0),
             fontsize=7.5,
             labelspacing=0.3,
-            title="Deciles of 151 locations",
+            title="Deciles of 157 locations",
             title_fontsize=8,
             alignment="left",
         )
@@ -793,7 +792,7 @@ if want("Supp20"):
     a.set_yticklabels(C)
     a.invert_yaxis()
     a.set_xlabel("Width relative to the official global 95% UI")
-    panel(a, "c", "Summing 204 countries: interval width")
+    panel(a, "c", "Summing 203 countries: interval width")
     a.legend(
         handles=[
             Line2D([], [], marker="o", ls="", color="#555555", label="Independent countries"),

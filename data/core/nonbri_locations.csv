@@ -1,10 +1,6 @@
 location_id,location_name
 7,Democratic People's Republic of Korea
-16,Philippines
 24,Marshall Islands
-58,Estonia
-59,Latvia
-60,Lithuania
 67,Japan
 71,Australia
 74,Andorra
@@ -16,7 +12,6 @@ location_id,location_name
 83,Iceland
 84,Ireland
 85,Israel
-86,Italy
 89,Netherlands
 90,Norway
 92,Spain
@@ -30,10 +25,8 @@ location_id,location_name
 114,Haiti
 116,Saint Lucia
 117,Saint Vincent and the Grenadines
-125,Colombia
 128,Guatemala
 130,Mexico
-132,Panama
 136,Paraguay
 162,Bhutan
 163,India

@@ -54,7 +54,7 @@ def load_r8():
 
 
 def load_r205():
-    """All-age and age-standardised estimates for 204 countries and territories and Global."""
+    """All-age and age-standardised estimates for 203 countries and territories and Global."""
     _require(COUNTRY_FILE)
     return pd.read_parquet(COUNTRY_FILE)
 

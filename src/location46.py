@@ -1,10 +1,10 @@
-from nonbri53 import *
+from nonbri46 import *
 import json
 
 loc = pd.read_csv(core / "bri_locations.csv")
 f = out / "A2_country_list_with_GFDC_status.csv"
-ls = pd.read_csv(f).iloc[:, :5].merge(loc[["location_id", "region"]], on="location_id", validate="1:1")
-assert len(ls) == 151 and ls.region.notna().all()
+ls = pd.read_csv(f).iloc[:, :5].merge(loc[["location_id", "region", "new_in_this_version"]], on="location_id", validate="1:1")
+assert len(ls) == 157 and ls.region.notna().all()
 ls["tracker_status"] = np.select(
     [ls.country.isna(), ls.mou_year.isna(), ls.location_name.eq("China")],
     ["No separate match", "Listed without year", "Initiator"],
@@ -15,7 +15,7 @@ ls["access_date"] = "9 Dec 2026"
 ls.to_csv(f, index=False)
 s = pd.read_csv(PREPARED / "sdi.csv")
 s = s[(s.year == 2023) & s.location_id.isin(bids | set(ids))]
-assert s.location_id.nunique() == len(s) == 204
+assert s.location_id.nunique() == len(s) == 203
 q = np.quantile(s.sdi, [0.2, 0.4, 0.6, 0.8])
 print(q)
 a = pd.read_csv(out / "A2_SDI_country_table.csv")
@@ -41,4 +41,4 @@ for m, k in metrics.items():
         if y == 2023:
             assert np.allclose(x[k + " 2023"], a.set_index("location_id").loc[x.index, k])
 assert not x.isna().any().any()
-x.to_csv(out / "App1_BRI151_rates.csv")
+x.to_csv(out / "App1_BRI157_rates.csv")

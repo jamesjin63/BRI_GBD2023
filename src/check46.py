@@ -1,4 +1,4 @@
-from nonbri53 import *
+from nonbri46 import *
 
 # Independent benchmark: age-specific Number summed within each non-BRI location x L2.
 # Compare with separate GBD All ages records, using unclipped normal width as diagnostic.
@@ -17,7 +17,7 @@ v = (
     ref.set_index(["measure_id", "year", "location_id", "cause_id"])[["val", "lower", "upper"]]
     .reindex(pd.MultiIndex.from_product([metrics.keys(), years, ids, causes]))
     .to_numpy()
-    .reshape(4, 34, 53, 5, 3)
+    .reshape(4, 34, 46, 5, 3)
 )
 assert np.isfinite(v).all()
 a = n[..., 0].sum(3)
@@ -55,8 +55,8 @@ for i, (m, lab) in enumerate(metrics.items()):
         rng = np.random.default_rng(314159 + m + t)
         mc = []
         for k in range(10):
-            z = np.sqrt(rho) * rng.standard_normal((100, 53, 1, 5)) + np.sqrt(1 - rho) * rng.standard_normal(
-                (100, 53, 18, 5)
+            z = np.sqrt(rho) * rng.standard_normal((100, 46, 1, 5)) + np.sqrt(1 - rho) * rng.standard_normal(
+                (100, 46, 18, 5)
             )
             if m == 5:
                 u, l, h = r[i, t].transpose(3, 0, 1, 2) / 1e5

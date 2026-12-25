@@ -1,11 +1,11 @@
 Item,GATHER item,Where reported
-1,"Define the indicators, populations, and time periods for which estimates were made.","Methods: Overview; Study locations and country classification; Definition of infectious diseases (incidence, prevalence, deaths, DALYs; 151 BRI locations, non-BRI and global comparators; 1990–2023)"
+1,"Define the indicators, populations, and time periods for which estimates were made.","Methods: Overview; Study locations and country classification; Definition of infectious diseases (incidence, prevalence, deaths, DALYs; 157 BRI locations, non-BRI and global comparators; 1990–2023)"
 2,List the funding sources for the work.,Funding statement
-3,Describe how the data were identified and how the data were accessed.,"Methods, Data sources and Geographical aggregation. Non-BRI input includes both sexes combined, 53 locations, 18 age groups, five Level 2 causes and 1990–2023 counts and rates with marginal UIs."
-4,Specify the inclusion and exclusion criteria. Identify all ad-hoc exclusions.,"Methods: Study locations (country list, GFDC cross-check, Taiwan handling); Definition of infectious diseases (five L2 groups; maternal, neonatal and nutritional conditions excluded); Appendix 18–19"
+3,Describe how the data were identified and how the data were accessed.,"Methods, Data sources and Geographical aggregation. Non-BRI input includes both sexes combined, 46 locations, 18 age groups, five Level 2 causes and 1990–2023 counts and rates with marginal UIs."
+4,Specify the inclusion and exclusion criteria. Identify all ad-hoc exclusions.,"Methods: Study locations (country list, GFDC cross-check); Definition of infectious diseases (five L2 groups; maternal, neonatal and nutritional conditions excluded); Appendix 18–19"
 5,Provide information on all included data sources and their main characteristics.,Not applicable at input-data level: all inputs are published GBD 2023 estimates; GBD source metadata are available from GHDx (refs 21–22)
 6,Identify and describe any categories of input data that have potentially important biases.,"Discussion: limitations (data quality, COVID-19 estimates, modelled URI incidence)"
-7,Describe and give sources for any other data inputs.,"Methods: SDI (GBD 2023); BRI membership and MoU years (GFDC tracker, ref 45); GBD world standard population"
+7,Describe and give sources for any other data inputs.,"Methods: SDI (GBD 2023); BRI roster (Belt and Road Portal) and MoU years (GFDC tracker, ref 45); GBD world standard population"
 8,Provide all data inputs in a file format from which data can be efficiently extracted.,GBD Results Tool for source estimates. Derived estimates: Supplementary Tables 1–31 (SupplementaryTables_All.xlsx) and one source-data file per figure.
 9,Provide a conceptual overview of the data analysis method.,"Methods, Disease aggregation and Geographical aggregation."
 10,"Provide a detailed description of all steps of the analysis, including mathematical formulae.","Methods: Disease aggregation; Geographical aggregation; Age standardisation; Uncertainty estimation; Statistical analysis (joinpoint, period APC, projections, SDI analyses, sensitivity analyses)"

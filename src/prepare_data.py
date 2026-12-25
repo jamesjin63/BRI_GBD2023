@@ -3,7 +3,7 @@ composite estimates distributed with this repository (data/core/).
 
 Outputs (in <output-dir>/prepared/):
   regional_age_specific.parquet  Global (GBD) + BRI aggregate and six BRI regions (derived)
-  country_all_ages_asr.parquet   204 countries and territories + Global, Level 2/3 (GBD) and the
+  country_all_ages_asr.parquet   203 countries and territories + Global, Level 2/3 (GBD) and the
                                  Level 1 composite (derived)
   sdi.csv                        Socio-demographic Index by location and year
 """

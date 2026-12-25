@@ -1,11 +1,11 @@
-"""Direct aggregation of 53 non-BRI locations from age-specific counts and rates."""
+"""Direct aggregation of 46 non-BRI locations from age-specific counts and rates."""
 from pathlib import Path
 import numpy as np, pandas as pd
 from common import W18, joinpoint, aapc
 from common import CORE as core, GBD, OUTPUT_DIR as R, PREPARED, COUNTRY_FILE
 
 out = R / "tables"
-dest = out / "validation53"
+dest = out / "validation46"
 dest.mkdir(exist_ok=True)
 ag = [1, *range(6, 21), 30, 160]
 years = list(range(1990, 2024))
@@ -13,7 +13,7 @@ metrics = {6: "ASIR", 5: "ASPR", 1: "ASMR", 2: "ASDR"}
 causes = [344, 955, 956, 957, 961]
 ids = sorted(pd.read_csv(core / "nonbri_locations.csv").location_id)
 bids = set(pd.read_csv(core / "bri_locations.csv").location_id)
-assert len(set(ids)) == 53 and len(bids) == 151 and bids.isdisjoint(ids)
+assert len(set(ids)) == 46 and len(bids) == 157 and bids.isdisjoint(ids)
 idx = ["measure_id", "year", "location_id", "age_id", "cause_id", "metric_id"]
 
 
@@ -28,12 +28,12 @@ def inputs():
             raise ValueError(f"Expected both sexes combined in {f}")
         ds.append(z)
     df = pd.concat(ds, ignore_index=True)
-    assert len(df) == 1297440 and not df.duplicated(idx).any()
+    assert len(df) == 1126080 and not df.duplicated(idx).any()
     x = (
         df.set_index(idx)[["val", "lower", "upper"]]
         .reindex(pd.MultiIndex.from_product([metrics.keys(), years, ids, ag, causes, [1, 3]], names=idx))
         .to_numpy()
-        .reshape(4, 34, 53, 18, 5, 2, 3)
+        .reshape(4, 34, 46, 18, 5, 2, 3)
     )
     assert (
         np.isfinite(x).all()

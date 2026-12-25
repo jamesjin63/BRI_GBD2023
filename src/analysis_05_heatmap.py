@@ -1,5 +1,5 @@
 """Figure 5: period-specific APC of Level 2 ASIR (1990-2013, 2013-2019, 2019-2023) for seven
-aggregated regions and 151 BRI locations."""
+aggregated regions and 157 BRI locations."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt

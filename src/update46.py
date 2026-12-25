@@ -1,5 +1,5 @@
 """Merge direct comparator estimates and simulation intervals into trend and Table 1 outputs."""
-from nonbri53 import *
+from nonbri46 import *
 from common import segment_slopes
 import json
 
@@ -26,7 +26,7 @@ b = pd.read_csv(out / a4)
 b = b[b.metric != "ASPR"]
 b.to_csv(out / a4, index=False)
 t = pd.read_csv(out / "Table1_base.csv", dtype=str)
-t.iloc[1, 0] = "BRI locations (151)"
+t.iloc[1, 0] = "BRI locations (157)"
 
 
 def fmt(v, l, h, k=1):
@@ -46,8 +46,8 @@ for i, (m, k) in enumerate(metrics.items()):
     z = s[s.metric == k].sort_values("year")
     for name, l, col, style, label in [
         ("global_18grp", 1, "#46566c", ":", "Global"),
-        ("bri", 9999, "#b44223", "-", "BRI (151)"),
-        ("nonbri", 0, "#00796f", "--", "Non-BRI (53)"),
+        ("bri", 9999, "#b44223", "-", "BRI (157)"),
+        ("nonbri", 0, "#00796f", "--", "Non-BRI (46)"),
     ]:
         v = z[name].values
         if not l:

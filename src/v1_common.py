@@ -84,7 +84,7 @@ def regional(**kw):
 
 
 def country(**kw):
-    """204 countries and Global; all ages and age-standardised."""
+    """203 countries and Global; all ages and age-standardised."""
     d = pd.read_parquet(
         COUNTRY_FILE,
         filters=[(k, "in" if isinstance(v, (list, tuple, set)) else "=", v) for k, v in kw.items()],

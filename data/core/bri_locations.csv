@@ -1,152 +1,158 @@
-location_id,location_name,region,gfdc_country,gfdc_mou_year,gfdc_note,in_gfdc_list
-6,China,Asia,China,2013.0,initiating country,True
-8,Taiwan,Asia,,,,False
-10,Cambodia,Asia,Cambodia,2013.0,,True
-11,Indonesia,Asia,Indonesia,2015.0,,True
-12,Lao People's Democratic Republic,Asia,Lao People's Democratic Republic,2018.0,,True
-13,Malaysia,Asia,Malaysia,2017.0,,True
-14,Maldives,Asia,Maldives,2017.0,,True
-15,Myanmar,Asia,Myanmar,2016.0,,True
-17,Sri Lanka,Asia,Sri Lanka,2017.0,,True
-18,Thailand,Asia,Thailand,2014.0,,True
-19,Timor-Leste,Asia,Timor-Leste,2017.0,,True
-20,Viet Nam,Asia,Viet Nam,2017.0,,True
-22,Fiji,Oceania,Fiji,2018.0,,True
-23,Kiribati,Oceania,Kiribati,2020.0,,True
-25,Micronesia (Federated States of),Oceania,Micronesia (Federated States of),2018.0,,True
-26,Papua New Guinea,Oceania,Papua New Guinea,2016.0,,True
-27,Samoa,Oceania,Samoa,2018.0,,True
-28,Solomon Islands,Oceania,Solomon Islands,2019.0,,True
-29,Tonga,Oceania,Tonga,2018.0,,True
-30,Vanuatu,Oceania,Vanuatu,2018.0,,True
-33,Armenia,Asia,Armenia,2015.0,,True
-34,Azerbaijan,Asia,Azerbaijan,2015.0,,True
-35,Georgia,Asia,Georgia,2016.0,,True
-36,Kazakhstan,Asia,Kazakhstan,2015.0,,True
-37,Kyrgyzstan,Asia,Kyrgyzstan,2013.0,,True
-38,Mongolia,Asia,Mongolia,2013.0,,True
-39,Tajikistan,Asia,Tajikistan,2018.0,,True
-40,Turkmenistan,Asia,Turkmenistan,2017.0,,True
-41,Uzbekistan,Asia,Uzbekistan,2015.0,,True
-43,Albania,Europe,Albania,2017.0,,True
-44,Bosnia and Herzegovina,Europe,Bosnia and Herzegovina,2017.0,,True
-45,Bulgaria,Europe,Bulgaria,2015.0,,True
-46,Croatia,Europe,Croatia,2017.0,,True
-47,Czechia,Europe,Czechia,2015.0,,True
-48,Hungary,Europe,Hungary,2015.0,,True
-49,North Macedonia,Europe,North Macedonia,2013.0,,True
-50,Montenegro,Europe,Montenegro,2017.0,,True
-51,Poland,Europe,Poland,2015.0,,True
-52,Romania,Europe,Romania,2015.0,,True
-53,Serbia,Europe,Serbia,2015.0,,True
-54,Slovakia,Europe,Slovakia,2015.0,,True
-55,Slovenia,Europe,Slovenia,2017.0,,True
-57,Belarus,Europe,Belarus,2013.0,,True
-61,Republic of Moldova,Europe,Republic of Moldova,2013.0,,True
-62,Russian Federation,Europe,Russian Federation,,no MoU date; status unclear,True
-63,Ukraine,Europe,Ukraine,2017.0,,True
-66,Brunei Darussalam,Asia,Brunei Darussalam,2018.0,,True
-68,Republic of Korea,Asia,Republic of Korea,2018.0,,True
-69,Singapore,Asia,Singapore,2018.0,,True
-72,New Zealand,Oceania,New Zealand,2017.0,,True
-75,Austria,Europe,Austria,,no MoU date; status unclear,True
-77,Cyprus,Europe,Cyprus,2019.0,,True
-82,Greece,Europe,Greece,2018.0,,True
-87,Luxembourg,Europe,Luxembourg,2019.0,,True
-88,Malta,Europe,Malta,2018.0,,True
-91,Portugal,Europe,Portugal,2018.0,,True
-97,Argentina,South America,Argentina,2022.0,,True
-98,Chile,South America,Chile,2018.0,,True
-99,Uruguay,South America,Uruguay,2018.0,,True
-105,Antigua and Barbuda,North America,Antigua and Barbuda,2018.0,,True
-107,Barbados,North America,Barbados,2019.0,,True
-109,Cuba,North America,Cuba,2019.0,,True
-110,Dominica,North America,Dominica,2018.0,,True
-111,Dominican Republic,North America,Dominican Republic,2019.0,,True
-112,Grenada,North America,Grenada,2018.0,,True
-113,Guyana,South America,Guyana,2018.0,,True
-115,Jamaica,North America,Jamaica,2019.0,,True
-118,Suriname,South America,Suriname,2018.0,,True
-119,Trinidad and Tobago,North America,Trinidad and Tobago,2018.0,,True
-121,Bolivia (Plurinational State of),South America,Bolivia (Plurinational State of),2018.0,,True
-122,Ecuador,South America,Ecuador,2018.0,,True
-123,Peru,South America,Peru,2019.0,,True
-126,Costa Rica,North America,Costa Rica,2018.0,,True
-127,El Salvador,North America,El Salvador,2018.0,,True
-129,Honduras,North America,Honduras,2023.0,,True
-131,Nicaragua,North America,Nicaragua,2022.0,,True
-133,Venezuela (Bolivarian Republic of),South America,Venezuela (Bolivarian Republic of),2018.0,,True
-135,Brazil,South America,,,,False
-139,Algeria,Africa,Algeria,2018.0,,True
-140,Bahrain,Asia,Bahrain,2018.0,,True
-141,Egypt,Africa,Egypt,2016.0,,True
-142,Iran (Islamic Republic of),Asia,Iran (Islamic Republic of),2018.0,,True
-143,Iraq,Asia,Iraq,2015.0,,True
-144,Jordan,Asia,Jordan,2023.0,,True
-145,Kuwait,Asia,Kuwait,2018.0,,True
-146,Lebanon,Asia,Lebanon,2017.0,,True
-147,Libya,Africa,Libya,2018.0,,True
-148,Morocco,Africa,Morocco,2017.0,,True
-149,Palestine,Asia,,,,False
-150,Oman,Asia,Oman,2018.0,,True
-151,Qatar,Asia,Qatar,2019.0,,True
-152,Saudi Arabia,Asia,Saudi Arabia,2018.0,,True
-153,Syrian Arab Republic,Asia,Syrian Arab Republic,2022.0,,True
-154,Tunisia,Africa,Tunisia,2018.0,,True
-155,Türkiye,Asia,Türkiye,2015.0,,True
-156,United Arab Emirates,Asia,United Arab Emirates,2018.0,,True
-157,Yemen,Asia,Yemen,2017.0,,True
-160,Afghanistan,Asia,Afghanistan,2023.0,,True
-161,Bangladesh,Asia,Bangladesh,2019.0,,True
-164,Nepal,Asia,Nepal,2017.0,,True
-165,Pakistan,Asia,Pakistan,2013.0,,True
-168,Angola,Africa,Angola,2018.0,,True
-169,Central African Republic,Africa,Central African Republic,2021.0,,True
-170,Congo,Africa,Congo,,no MoU date,True
-171,Democratic Republic of the Congo,Africa,Democratic Republic of the Congo,2021.0,,True
-172,Equatorial Guinea,Africa,Equatorial Guinea,2019.0,,True
-173,Gabon,Africa,Gabon,2018.0,,True
-175,Burundi,Africa,Burundi,2018.0,,True
-176,Comoros,Africa,Comoros,2015.0,,True
-177,Djibouti,Africa,Djibouti,2018.0,,True
-178,Eritrea,Africa,Eritrea,2021.0,,True
-179,Ethiopia,Africa,Ethiopia,2018.0,,True
-180,Kenya,Africa,Kenya,2017.0,,True
-181,Madagascar,Africa,Madagascar,2017.0,,True
-182,Malawi,Africa,Malawi,2022.0,,True
-184,Mozambique,Africa,Mozambique,2018.0,,True
-185,Rwanda,Africa,Rwanda,2018.0,,True
-186,Seychelles,Africa,Seychelles,2018.0,,True
-187,Somalia,Africa,Somalia,2015.0,,True
-189,United Republic of Tanzania,Africa,United Republic of Tanzania,2018.0,,True
-190,Uganda,Africa,Uganda,2018.0,,True
-191,Zambia,Africa,Zambia,2018.0,,True
-193,Botswana,Africa,Botswana,2021.0,,True
-194,Lesotho,Africa,Lesotho,2019.0,,True
-195,Namibia,Africa,Namibia,2018.0,,True
-196,South Africa,Africa,South Africa,2015.0,,True
-198,Zimbabwe,Africa,Zimbabwe,2018.0,,True
-200,Benin,Africa,Benin,2018.0,,True
-201,Burkina Faso,Africa,,,,False
-202,Cameroon,Africa,Cameroon,2015.0,,True
-203,Cabo Verde,Africa,Cabo Verde,2018.0,,True
-204,Chad,Africa,Chad,2018.0,,True
-205,Côte d'Ivoire,Africa,Côte d'Ivoire,2017.0,,True
-206,Gambia,Africa,Gambia,2018.0,,True
-207,Ghana,Africa,Ghana,2018.0,,True
-208,Guinea,Africa,Guinea,2018.0,,True
-209,Guinea-Bissau,Africa,Guinea-Bissau,2021.0,,True
-210,Liberia,Africa,Liberia,2019.0,,True
-211,Mali,Africa,Mali,2019.0,,True
-212,Mauritania,Africa,Mauritania,2018.0,,True
-213,Niger,Africa,Niger,,no MoU date; status unclear,True
-214,Nigeria,Africa,Nigeria,2018.0,,True
-215,Sao Tome and Principe,Africa,,,,False
-216,Senegal,Africa,Senegal,2018.0,,True
-217,Sierra Leone,Africa,Sierra Leone,2018.0,,True
-218,Togo,Africa,Togo,2018.0,,True
-320,Cook Islands,Oceania,Cook Islands,2018.0,,True
-369,Nauru,Oceania,,,,False
-374,Niue,Oceania,Niue,2018.0,,True
-435,South Sudan,Africa,South Sudan,2018.0,,True
-522,Sudan,Africa,Sudan,2018.0,,True
+location_id,location_name,name_cn,region,role,new_in_this_version
+139,Algeria,阿尔及利亚,Africa,Portal listing,False
+168,Angola,安哥拉,Africa,Portal listing,False
+200,Benin,贝宁,Africa,Portal listing,False
+193,Botswana,博茨瓦纳,Africa,Portal listing,False
+201,Burkina Faso,布基纳法索,Africa,Portal listing,False
+175,Burundi,布隆迪,Africa,Portal listing,False
+203,Cabo Verde,佛得角,Africa,Portal listing,False
+202,Cameroon,喀麦隆,Africa,Portal listing,False
+169,Central African Republic,中非,Africa,Portal listing,False
+204,Chad,乍得,Africa,Portal listing,False
+176,Comoros,科摩罗,Africa,Portal listing,False
+170,Congo,刚果(布),Africa,Portal listing,False
+205,Côte d'Ivoire,科特迪瓦,Africa,Portal listing,False
+171,Democratic Republic of the Congo,刚果(金),Africa,Portal listing,False
+177,Djibouti,吉布提,Africa,Portal listing,False
+141,Egypt,埃及,Africa,Portal listing,False
+172,Equatorial Guinea,赤道几内亚,Africa,Portal listing,False
+178,Eritrea,厄立特里亚,Africa,Portal listing,False
+179,Ethiopia,埃塞俄比亚,Africa,Portal listing,False
+173,Gabon,加蓬,Africa,Portal listing,False
+206,Gambia,冈比亚,Africa,Portal listing,False
+207,Ghana,加纳,Africa,Portal listing,False
+208,Guinea,几内亚,Africa,Portal listing,False
+209,Guinea-Bissau,几内亚比绍,Africa,Portal listing,False
+180,Kenya,肯尼亚,Africa,Portal listing,False
+194,Lesotho,莱索托,Africa,Portal listing,False
+210,Liberia,利比里亚,Africa,Portal listing,False
+147,Libya,利比亚,Africa,Portal listing,False
+181,Madagascar,马达加斯加,Africa,Portal listing,False
+182,Malawi,马拉维,Africa,Portal listing,False
+211,Mali,马里,Africa,Portal listing,False
+212,Mauritania,毛里塔尼亚,Africa,Portal listing,False
+148,Morocco,摩洛哥,Africa,Portal listing,False
+184,Mozambique,莫桑比克,Africa,Portal listing,False
+195,Namibia,纳米比亚,Africa,Portal listing,False
+213,Niger,尼日尔,Africa,Portal listing,False
+214,Nigeria,尼日利亚,Africa,Portal listing,False
+185,Rwanda,卢旺达,Africa,Portal listing,False
+215,Sao Tome and Principe,圣多美和普林西比,Africa,Portal listing,False
+216,Senegal,塞内加尔,Africa,Portal listing,False
+186,Seychelles,塞舌尔,Africa,Portal listing,False
+217,Sierra Leone,塞拉利昂,Africa,Portal listing,False
+187,Somalia,索马里,Africa,Portal listing,False
+196,South Africa,南非,Africa,Portal listing,False
+435,South Sudan,南苏丹,Africa,Portal listing,False
+522,Sudan,苏丹,Africa,Portal listing,False
+218,Togo,多哥,Africa,Portal listing,False
+154,Tunisia,突尼斯,Africa,Portal listing,False
+190,Uganda,乌干达,Africa,Portal listing,False
+189,United Republic of Tanzania,坦桑尼亚,Africa,Portal listing,False
+191,Zambia,赞比亚,Africa,Portal listing,False
+198,Zimbabwe,津巴布韦,Africa,Portal listing,False
+160,Afghanistan,阿富汗,Asia,Portal listing,False
+33,Armenia,亚美尼亚,Asia,Portal listing,False
+34,Azerbaijan,阿塞拜疆,Asia,Portal listing,False
+140,Bahrain,巴林,Asia,Portal listing,False
+161,Bangladesh,孟加拉国,Asia,Portal listing,False
+66,Brunei Darussalam,文莱,Asia,Portal listing,False
+10,Cambodia,柬埔寨,Asia,Portal listing,False
+6,China,中国,Asia,Initiator,False
+35,Georgia,格鲁吉亚,Asia,Portal listing,False
+11,Indonesia,印度尼西亚,Asia,Portal listing,False
+142,Iran (Islamic Republic of),伊朗,Asia,Portal listing,False
+143,Iraq,伊拉克,Asia,Portal listing,False
+144,Jordan,约旦,Asia,Portal listing,False
+36,Kazakhstan,哈萨克斯坦,Asia,Portal listing,False
+145,Kuwait,科威特,Asia,Portal listing,False
+37,Kyrgyzstan,吉尔吉斯斯坦,Asia,Portal listing,False
+12,Lao People's Democratic Republic,老挝,Asia,Portal listing,False
+146,Lebanon,黎巴嫩,Asia,Portal listing,False
+13,Malaysia,马来西亚,Asia,Portal listing,False
+14,Maldives,马尔代夫,Asia,Portal listing,False
+38,Mongolia,蒙古国,Asia,Portal listing,False
+15,Myanmar,缅甸,Asia,Portal listing,False
+164,Nepal,尼泊尔,Asia,Portal listing,False
+150,Oman,阿曼,Asia,Portal listing,False
+165,Pakistan,巴基斯坦,Asia,Portal listing,False
+149,Palestine,巴勒斯坦,Asia,Portal listing,False
+16,Philippines,菲律宾,Asia,Portal listing,True
+151,Qatar,卡塔尔,Asia,Portal listing,False
+68,Republic of Korea,韩国,Asia,Portal listing,False
+152,Saudi Arabia,沙特阿拉伯,Asia,Portal listing,False
+69,Singapore,新加坡,Asia,Portal listing,False
+17,Sri Lanka,斯里兰卡,Asia,Portal listing,False
+153,Syrian Arab Republic,叙利亚,Asia,Portal listing,False
+39,Tajikistan,塔吉克斯坦,Asia,Portal listing,False
+18,Thailand,泰国,Asia,Portal listing,False
+19,Timor-Leste,东帝汶,Asia,Portal listing,False
+40,Turkmenistan,土库曼斯坦,Asia,Portal listing,False
+155,Türkiye,土耳其,Asia,Portal listing,False
+156,United Arab Emirates,阿联酋,Asia,Portal listing,False
+41,Uzbekistan,乌兹别克斯坦,Asia,Portal listing,False
+20,Viet Nam,越南,Asia,Portal listing,False
+157,Yemen,也门,Asia,Portal listing,False
+43,Albania,阿尔巴尼亚,Europe,Portal listing,False
+75,Austria,奥地利,Europe,Portal listing,False
+57,Belarus,白俄罗斯,Europe,Portal listing,False
+44,Bosnia and Herzegovina,波黑,Europe,Portal listing,False
+45,Bulgaria,保加利亚,Europe,Portal listing,False
+46,Croatia,克罗地亚,Europe,Portal listing,False
+77,Cyprus,塞浦路斯,Europe,Portal listing,False
+47,Czechia,捷克,Europe,Portal listing,False
+58,Estonia,爱沙尼亚,Europe,Portal listing,True
+82,Greece,希腊,Europe,Portal listing,False
+48,Hungary,匈牙利,Europe,Portal listing,False
+86,Italy,意大利,Europe,Portal listing,True
+59,Latvia,拉脱维亚,Europe,Portal listing,True
+60,Lithuania,立陶宛,Europe,Portal listing,True
+87,Luxembourg,卢森堡,Europe,Portal listing,False
+88,Malta,马耳他,Europe,Portal listing,False
+50,Montenegro,黑山,Europe,Portal listing,False
+49,North Macedonia,北马其顿,Europe,Portal listing,False
+51,Poland,波兰,Europe,Portal listing,False
+91,Portugal,葡萄牙,Europe,Portal listing,False
+61,Republic of Moldova,摩尔多瓦,Europe,Portal listing,False
+52,Romania,罗马尼亚,Europe,Portal listing,False
+62,Russian Federation,俄罗斯,Europe,Portal listing,False
+53,Serbia,塞尔维亚,Europe,Portal listing,False
+54,Slovakia,斯洛伐克,Europe,Portal listing,False
+55,Slovenia,斯洛文尼亚,Europe,Portal listing,False
+63,Ukraine,乌克兰,Europe,Portal listing,False
+105,Antigua and Barbuda,安提瓜和巴布达,North America,Portal listing,False
+107,Barbados,巴巴多斯,North America,Portal listing,False
+126,Costa Rica,哥斯达黎加,North America,Portal listing,False
+109,Cuba,古巴,North America,Portal listing,False
+110,Dominica,多米尼克,North America,Portal listing,False
+111,Dominican Republic,多米尼加,North America,Portal listing,False
+127,El Salvador,萨尔瓦多,North America,Portal listing,False
+112,Grenada,格林纳达,North America,Portal listing,False
+129,Honduras,洪都拉斯,North America,Portal listing,False
+115,Jamaica,牙买加,North America,Portal listing,False
+131,Nicaragua,尼加拉瓜,North America,Portal listing,False
+132,Panama,巴拿马,North America,Portal listing,True
+119,Trinidad and Tobago,特立尼达和多巴哥,North America,Portal listing,False
+320,Cook Islands,库克群岛,Oceania,Portal listing,False
+22,Fiji,斐济,Oceania,Portal listing,False
+23,Kiribati,基里巴斯,Oceania,Portal listing,False
+25,Micronesia (Federated States of),密克罗尼西亚联邦,Oceania,Portal listing,False
+369,Nauru,瑙鲁,Oceania,Portal listing,False
+72,New Zealand,新西兰,Oceania,Portal listing,False
+374,Niue,纽埃,Oceania,Portal listing,False
+26,Papua New Guinea,巴布亚新几内亚,Oceania,Portal listing,False
+27,Samoa,萨摩亚,Oceania,Portal listing,False
+28,Solomon Islands,所罗门群岛,Oceania,Portal listing,False
+29,Tonga,汤加,Oceania,Portal listing,False
+30,Vanuatu,瓦努阿图,Oceania,Portal listing,False
+97,Argentina,阿根廷,South America,Portal listing,False
+121,Bolivia (Plurinational State of),玻利维亚,South America,Portal listing,False
+135,Brazil,巴西,South America,Portal listing,False
+98,Chile,智利,South America,Portal listing,False
+125,Colombia,哥伦比亚,South America,Portal listing,True
+122,Ecuador,厄瓜多尔,South America,Portal listing,False
+113,Guyana,圭亚那,South America,Portal listing,False
+123,Peru,秘鲁,South America,Portal listing,False
+118,Suriname,苏里南,South America,Portal listing,False
+99,Uruguay,乌拉圭,South America,Portal listing,False
+133,Venezuela (Bolivarian Republic of),委内瑞拉,South America,Portal listing,False

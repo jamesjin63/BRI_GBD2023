@@ -1,5 +1,6 @@
 """Check the archived R1 aggregates or compare them with a new full run. Standard library only."""
 import argparse
+from collections import Counter
 import csv
 import math
 from pathlib import Path
@@ -34,9 +35,18 @@ def check(folder):
         for name in ("bri_locations.csv", "nonbri_locations.csv")
     ]
     require(
-        len(bri) == 151 and len(other) == 53 and len(bri | other) == 204 and 1 not in bri | other,
+        len(bri) == 157 and len(other) == 46 and len(bri | other) == 203 and 1 not in bri | other,
         "Invalid location partition",
     )
+    roster = read(ROOT / "data/core/bri_locations.csv")
+    require(len(roster) == len({r["name_cn"] for r in roster}) == 157, "Duplicate roster entries")
+    require(len(read(ROOT / "data/core/nonbri_locations.csv")) == 46, "Duplicate comparison entries")
+    portal = Counter(r["region"] for r in roster if r["role"] == "Portal listing")
+    require(portal == {"Asia": 41, "Africa": 52, "Europe": 27, "North America": 13,
+                       "South America": 11, "Oceania": 12}, "Portal counts by region")
+    require([(r["location_name"], r["region"], r["location_id"]) for r in roster
+             if r["role"] == "Initiator"] == [("China", "Asia", "6")], "Initiator")
+    print("Roster verified: 156 portal listings + China = 157 countries.")
     annual = table("22b")
     series = {(r["metric"], int(r["year"])): r for r in annual}
     require(len(annual) == len(series) == 136, "Missing or repeated annual records")
@@ -49,7 +59,7 @@ def check(folder):
         for k in ("global_18grp", "bri", "nonbri", "nonbri_count"):
             require(0 < float(r[k + "_lo"]) < float(r[k]) < float(r[k + "_hi"]), (key, k))
         require(same(float(r["bri"]) / float(r["nonbri"]), r["ratio_bri_nonbri"]), key)
-    for k, target in zip(("ASIR", "ASPR", "ASMR", "ASDR"), (25.69, -23.81, -52.15, -56.23)):
+    for k, target in zip(("ASIR", "ASPR", "ASMR", "ASDR"), (25.26, -23.32, -51.57, -56.00)):
         values = [float(series[k, year]["bri"]) for year in range(1990, 2024)]
         change = 100 * (values[-1] / values[0] - 1)
         require(round(change, 2) == target, k)
@@ -64,7 +74,7 @@ def check(folder):
             for r in table("24b")
             if r["series"] == "Resp+TB" and r["p2"] == "2013-2023"
         ]
-        == [138, 119],
+        == [143, 124],
         "Reversal counts",
     )
     for row in table("26d"):
@@ -80,7 +90,7 @@ def check(folder):
                     require(same(a[key], b.get(key)), (f.name, i, key, a[key], b.get(key)))
         require(len(list(folder.glob("SuppTable*.csv"))) == 52, "Incomplete supplement")
         print("All seven archived tables agree with the new analysis.")
-    print("PASS: 151 + 53 locations, 136 annual estimates, intervals, trends, reversals and projections.")
+    print("PASS: 157 + 46 locations, 136 annual estimates, intervals, trends, reversals and projections.")
 
 
 if __name__ == "__main__":

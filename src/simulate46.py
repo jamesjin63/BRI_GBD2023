@@ -1,5 +1,5 @@
 """Fixed denominators and simulated marginal UIs. 1,000 draws; endpoint checks with distinct streams."""
-from nonbri53 import *
+from nonbri46 import *
 
 
 def summary(a):

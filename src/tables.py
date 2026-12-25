@@ -46,7 +46,7 @@ for i, (p, nme, k, unit) in enumerate(KEY):
         }.get(p, "")
         + "UI, approximate 95% uncertainty interval from Monte Carlo propagation of GBD marginal intervals under independence; intervals for aggregates of countries are too narrow if errors are correlated between countries"
         + (" (calibrated intervals in Supplementary Table 20g). " if p != "b" else ". ")
-        + "AAPC, average annual percentage change; its 95% CI is conditional on the fitted joinpoints and excludes GBD uncertainty. ᵃThe 53 non-BRI locations were aggregated directly by age (Supplementary Table 22)."
+        + "AAPC, average annual percentage change; its 95% CI is conditional on the fitted joinpoints and excludes GBD uncertainty. ᵃThe 46 non-BRI locations were aggregated directly by age (Supplementary Table 22)."
     )
     tn.append(
         dict(
@@ -64,19 +64,19 @@ def key(p):
 
 files = sorted(TAB_S.glob("SuppTable*.csv"), key=key)
 TT = {
-    "1": "Age-standardised rates for 151 BRI locations, 1990 and 2023",
+    "1": "Age-standardised rates for 157 BRI locations, 1990 and 2023",
     "15": "Period APCs, ASPR, five Level 2 causes",
     "16": "Period APCs, ASMR, five Level 2 causes",
     "17": "Period APCs, ASDR, five Level 2 causes",
-    "18": "The 151 GBD locations: tracker status and additional membership evidence",
+    "18": "The 157 countries: tracker status and additional membership evidence",
     "18b": "Belt and Road documents listed on the country pages of the Chinese Ministry of Foreign Affairs",
     "19": "GBD Level 1–3 causes (cause_id 9999 is the study's own identifier for the composite)",
     "20a": "Internal check: Level 3 sums against Level 2",
     "20b": "External check: global ASR from 18 age groups against the official ASR",
     "20c": "Interval widths after combining Level 3 causes, global",
     "20d": "BRI count intervals under independence and perfect correlation between countries",
-    "20e": "External check: sum of 204 countries against published global counts, 1990–2023",
-    "20f": "Interval width after summing 204 countries, relative to the official global interval",
+    "20e": "External check: sum of 203 countries against published global counts, 1990–2023",
+    "20f": "Interval width after summing 203 countries, relative to the official global interval",
     "20g": "BRI counts in 2023 with intervals calibrated to the published global intervals",
     "20h": "External check: BRI plus non-BRI through the full pipeline against official global ASRs",
     "20i": "External check: GBD African regions, NTDs and malaria, annual values",
@@ -102,7 +102,7 @@ TT = {
     "24c": "Country joinpoints, respiratory infections and tuberculosis",
     "24d": "Three-period APCs, ASIR",
     "25a": "Median rates by SDI quintile",
-    "25b": "SDI and rates for 151 locations",
+    "25b": "SDI and rates for 157 locations",
     "25c": "Low- to high-SDI ratios",
     "26a": "ASIR extrapolations for 2030",
     "26b": "Back-test of the ASIR models",

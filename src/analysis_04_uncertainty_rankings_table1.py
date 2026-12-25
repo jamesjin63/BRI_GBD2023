@@ -108,7 +108,7 @@ def pct_change_ui(v0, l0, h0, v1, l1, h1, n=10000):
     return (v1 / v0 - 1) * 100, np.percentile(ch, 2.5), np.percentile(ch, 97.5)
 
 
-ROWS = [("Global", "Global", 9999), ("BRI locations (151)", "BRI (synthetic)", 9999),
+ROWS = [("Global", "Global", 9999), ("BRI locations (157)", "BRI (synthetic)", 9999),
         ("Africa", "Africa (synthetic)", 9999), ("Asia", "Asia (synthetic)", 9999), ("Europe", "Europe (synthetic)", 9999),
         ("North America", "North America (synthetic)", 9999), ("South America", "South America (synthetic)", 9999),
         ("Oceania", "Oceania (synthetic)", 9999)] + \
@@ -134,8 +134,8 @@ for label, loc, cid in ROWS:
                (jp.cause == ("Communicable diseases" if cid == 9999 else g.cause_name.iloc[0]))].iloc[0]
         row[f"{lab} AAPC 1990–2023, % (95% CI)"] = f"{j.aapc:.2f} ({j.aapc_lo:.2f} to {j.aapc_hi:.2f})"
     tab.append(row)
-# update53 fills these cells from direct estimates and simulations.
-tab.insert(2, {"Location / cause": "Non-BRI locations (53)†"})
+# update46 fills these cells from direct estimates and simulations.
+tab.insert(2, {"Location / cause": "Non-BRI locations (46)†"})
 pd.DataFrame(tab).to_csv(OUT + "/Table1_base.csv", index=False)
 
 json.dump(res, open(OUT + "/A4_summary.json", "w"), indent=1, default=str)

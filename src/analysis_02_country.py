@@ -1,4 +1,4 @@
-"""Country-level analyses for the 151 BRI locations: period-specific APCs and country-by-country
+"""Country-level analyses for the 157 BRI locations: period-specific APCs and country-by-country
 cross-tabulation of changes in direction, empirical joinpoints, SDI quintile summaries and
 correlations, incidence excluding upper respiratory infections and COVID-19, and country-set
 sensitivity analyses."""
@@ -122,10 +122,10 @@ s4 = l1_23.pivot_table(index="location_id", columns="measure_name", values="val"
 s4 = s4.merge(sdi, on="location_id").merge(locs[["location_id", "location_name", "region"]], on="location_id")
 s4 = s4.rename(columns={"Incidence": "ASIR", "Prevalence": "ASPR", "Deaths": "ASMR", "DALYs": "ASDR",
                         "region": "region_RBI"})
-# quintile cut-offs: SDI quintile boundaries across all 204 GBD countries and territories in 2023
-all204 = d[(d.level == 1) & (d.year == 2023) & (d.location_id != 1)].location_id.unique()
-sall = sdi[sdi.location_id.isin(all204)]
-assert len(sall) == sall.location_id.nunique() == len(all204) == 204
+# quintile cut-offs: SDI quintile boundaries across all 203 GBD countries and territories in 2023
+all203 = d[(d.level == 1) & (d.year == 2023) & (d.location_id != 1)].location_id.unique()
+sall = sdi[sdi.location_id.isin(all203)]
+assert len(sall) == sall.location_id.nunique() == len(all203) == 203
 qcuts = np.quantile(sall.sdi, [0.2, 0.4, 0.6, 0.8])
 labels = ["Low", "Low-middle", "Middle", "High-middle", "High"]
 s4["sdi_quintile"] = pd.cut(s4.sdi, [-1] + list(qcuts) + [2], labels=labels)
@@ -193,11 +193,10 @@ r8a = r8[(r8.sex_id == 3) & (r8.age_name == "Age-standardized") & (r8.level == 1
 bri_asr = r8a.pivot_table(index="year", columns="measure_name", values="val")
 
 sets = {
-    "Main (151 GBD locations)": ids,
-    "S1: excl. Taiwan, Brazil, Palestine, Burkina Faso, Nauru, Sao Tome and Principe (not in GFDC list)":
+    "Main (157 countries)": ids,
+    "S1: countries with a tracker match":
         set(lst[lst.country.notna()].location_id),
     "S2: MoU documented before 2019 (GFDC)": set(lst[(lst.mou_year < 2019)].location_id),
-    "S3: S1 plus Colombia, Philippines, Estonia, Latvia, Lithuania": set(lst[lst.country.notna()].location_id) | set(not_ours.location_id.dropna().astype(int)),
 }
 sens = []
 for name, S in sets.items():

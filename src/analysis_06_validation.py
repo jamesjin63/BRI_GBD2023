@@ -36,7 +36,7 @@ def out(k, d):
 bri_ids = set(pd.read_csv(CORE / "bri_locations.csv").location_id)
 r8 = regional(sex_id=3)
 d = country(sex_id=3)
-assert len(bri_ids) == 151 and d[d.location_id != 1].location_id.nunique() == 204
+assert len(bri_ids) == 157 and d[d.location_id != 1].location_id.nunique() == 203
 
 # ================================================================ App 26: SDG-aligned indicators
 def fit(years, y, H):
@@ -242,12 +242,12 @@ S = g[g.location_id != 1].assign(s=lambda q: (q.upper - q.lower) / 3.92)
 S = (
     S.assign(s2=S.s**2)
     .groupby(idx)
-    .agg(sum204=("val", "sum"), ss2=("s2", "sum"), ss=("s", "sum"), n=("val", "size"))
+    .agg(sum203=("val", "sum"), ss2=("s2", "sum"), ss=("s", "sum"), n=("val", "size"))
     .reset_index()
 )
 m = S.merge(g[g.location_id == 1][idx + ["cause_name", "level", "val", "lower", "upper"]], on=idx)
 m = m[m.val > 0]
-m["rel_error"] = m.sum204 / m.val - 1
+m["rel_error"] = m.sum203 / m.val - 1
 m["soff"] = (m.upper - m.lower) / 3.92
 m["ratio_independent"], m["ratio_perfect"] = np.sqrt(m.ss2) / m.soff, m.ss / m.soff
 m["implied_rho"] = ((m.soff**2 - m.ss2) / (m.ss**2 - m.ss2)).clip(0, 1)
@@ -314,7 +314,7 @@ for k in ["ASIR", "ASMR", "ASDR"]:
         vc += a + r * (b - a)
         vp += b
     P = pub.loc[MID[k]]
-    qc("BRI composite count = sum of 151 countries", k, mu / P.val - 1, 1e-6)
+    qc("BRI composite count = sum of 157 countries", k, mu / P.val - 1, 1e-6)
     rr.append(
         dict(
             metric=k,
@@ -358,7 +358,7 @@ for k in ["ASIR", "ASMR", "ASDR"]:
 cr = pd.DataFrame(cr)
 out("SuppTable20k_BRI_nonBRI_ratio_UI_scenarios", cr)
 print(cr.round(3).to_string())
-# full pipeline: BRI (151) + non-BRI (53) age-specific counts and populations -> Global L2 ASR vs official ASR
+# full pipeline: BRI (157) + non-BRI (46) age-specific counts and populations -> Global L2 ASR vs official ASR
 raw = pd.concat(
     [
         pd.read_csv(
@@ -535,7 +535,7 @@ out(
 # ================================================================ App 23d-e: COVID-19 values before 2020
 c19 = d[(d.cause_id == 1048) & d.metric_id.eq(1) & d.age_name.eq("All ages") & d.year.between(2015, 2020)]
 P = (
-    c19.assign(grp=np.where(c19.location_id == 1, "Global (published)", "Sum of 204 countries"))
+    c19.assign(grp=np.where(c19.location_id == 1, "Global (published)", "Sum of 203 countries"))
     .groupby(["grp", "measure_name", "year"])
     .val.sum()
     .unstack("year")
@@ -551,10 +551,10 @@ nz = (
     .reset_index()
 )
 nz.insert(0, "grp", "Countries with a non-zero value")
-# independent confirmation: separately downloaded Level 2 totals (non-BRI 53) minus the other Level 3 causes
-ids53 = set(raw.location_id)
+# independent confirmation: separately downloaded Level 2 totals (non-BRI 46) minus the other Level 3 causes
+ids46 = set(raw.location_id)
 L3r = d[
-    d.location_id.isin(ids53)
+    d.location_id.isin(ids46)
     & d.metric_id.eq(1)
     & d.age_name.eq("All ages")
     & d.cause_id.isin([297, 322, 328, 329, 1048])
@@ -567,11 +567,11 @@ res = tot.loc[2015:2020] - L3s[False]
 conf = pd.DataFrame(
     [
         [
-            "Non-BRI 53: separately downloaded Level 2 total minus other Level 3 causes",
+            "Non-BRI 46: separately downloaded Level 2 total minus other Level 3 causes",
             "Incidence",
             *res.values,
         ],
-        ["Non-BRI 53: COVID-19 in the country file", "Incidence", *L3s[True].values],
+        ["Non-BRI 46: COVID-19 in the country file", "Incidence", *L3s[True].values],
     ],
     columns=["grp", "measure_name", *range(2015, 2021)],
 )
@@ -643,12 +643,6 @@ qc(
 c18t = pd.read_csv(O / "A2_country_list_with_GFDC_status.csv")
 M = "https://www.mfa.gov.cn/"
 EV = {  # location: (status, evidence, source, level)
-    "Taiwan": (
-        "Not a separate signatory",
-        "Estimated separately by GBD; counted as part of China",
-        "",
-        "Analytical convention",
-    ),
     "Brazil": (
         "No BRI cooperation document",
         "November 2024 cooperation plan on synergies with the BRI; Brazil did not formally join",
@@ -729,6 +723,7 @@ c18t["additional_access_date"] = np.where(c18t.additional_source.fillna("") != "
 # official country pages of the Chinese Ministry of Foreign Affairs (all 188 pages read on 14 Dec 2026; qc/mfa_bri_documents.csv is the curated extract)
 mfa = pd.read_csv(CORE / "mfa_bri_documents.csv")
 allm = c18t[["location_id", "location_name", "tracker_year"]]
+mfa["in_set"] = mfa.location_name.isin(allm.location_name)
 assert set(mfa[mfa.in_set].location_name) <= set(allm.location_name) and not set(
     mfa[~mfa.in_set].location_name
 ) & set(allm.location_name)
@@ -768,17 +763,18 @@ BA = (
 tr = set(c18t[c18t.tracker_name.notna()].location_id)
 old = set(c18t[c18t.tracker_year < 2019].location_id)
 ida = dict(zip(c18t.location_name, c18t.location_id))
-add = {nm[q] for q in ["Colombia", "Philippines", "Estonia", "Latvia", "Lithuania"]}
+add = set(c18t.loc[c18t.new_in_this_version, "location_id"])
+assert len(add) == 7
 BF = ida["Brazil"]
 SETS = {
-    "Main (151 GBD locations)": bri_ids,
-    "S1: locations with a tracker match": tr,
+    "Main (157 countries)": bri_ids,
+    "S1: countries with a tracker match": tr,
     "S2: tracker year before 2019": old,
-    "S3: S1 plus five omitted tracker entries": tr | add,
+    "S3: roster of the previous version (without the seven added countries)": bri_ids - add,
     "S4: main set without Brazil": bri_ids - {BF},
     "S5: S4 without Austria and Republic of Korea (document unverified)": bri_ids
     - {BF, ida["Austria"], ida["Republic of Korea"]},
-    "S6: S4 plus five omitted tracker entries": (bri_ids - {BF}) | add,
+    "S6: main set without Italy and Panama (withdrawal announced)": bri_ids - {ida["Italy"], ida["Panama"]},
 }
 
 
@@ -812,9 +808,9 @@ sr = pd.DataFrame(sr)
 out("SuppTable28a_Country_set_sensitivity", sr)
 r1s = pd.read_csv(O / "A2_country_set_sensitivity.csv")
 qc(
-    "Set sensitivity reproduces R1 (main, S1-S3)",
-    "16 rows",
-    rel(sr.change_pct[:16].values, r1s.change.values),
+    "Set sensitivity reproduces R1 (main, S1-S2)",
+    "12 rows",
+    rel(sr.change_pct[:12].values, r1s.change.values),
     1e-6,
 )
 # how good is the ratio approximation? exact age-specific aggregation is possible for NTD and malaria
@@ -893,7 +889,7 @@ o5 = (
     .merge(hp[hp.metric == "ASIR"], on=["location", "cause", "period"])
 )
 qc("ASIR three-period APCs reproduce R1", f"{len(o5)} cells", (o5.apc - o5.APC).abs().max(), 1e-8)
-qc("ASIR APC cells matched", "158 x 5 x 3", len(o5) - 2370, 0)
+qc("ASIR APC cells matched", "164 x 5 x 3", len(o5) - 2460, 0)
 
 # ================================================================ unchanged appendices: copy from R1 after re-deriving the key values
 jp = pd.read_csv(O / "A1_joinpoint_AAPC_L1L2_8regions.csv", keep_default_na=False)
@@ -935,7 +931,7 @@ qc(
     1e-9,
 )
 COPY = {
-    "1_Location_rates": "App1_BRI151_rates",
+    "1_Location_rates": "App1_BRI157_rates",
     "19_Cause_list": "Cause_hierarchy_L1L2L3_corrected",
     "20a_L3_to_L2_additivity": "A1_validation_L3_to_L2_additivity",
     "20b_ASR_18_groups_Global": "A1_validation_global_L2_official_vs_18group",
@@ -945,12 +941,12 @@ COPY = {
     "21b_Joinpoint_BRI_L2": "A2_BRI_joinpoints_ASIR_L2",
     "22a_BRI_nonBRI_trends": "A1_BRI_vs_nonBRI_trends",
     "22b_BRI_nonBRI_series": "A1_BRI_vs_nonBRI_global18_series",
-    "22c_UI_sensitivity": "validation53/UI_sensitivity",
-    "22d_All_age_validation": "validation53/all_age_validation",
-    "22e_Age_holdout": "validation53/age_holdout",
-    "22f_Age_scenario": "validation53/age_scenario",
-    "22g_Change_UI": "validation53/change_UI",
-    "22h_Prevalence_counts": "validation53/prevalence_counts",
+    "22c_UI_sensitivity": "validation46/UI_sensitivity",
+    "22d_All_age_validation": "validation46/all_age_validation",
+    "22e_Age_holdout": "validation46/age_holdout",
+    "22f_Age_scenario": "validation46/age_scenario",
+    "22g_Change_UI": "validation46/change_UI",
+    "22h_Prevalence_counts": "validation46/prevalence_counts",
     "23a_ASIR_excl_URI_COVID_trends": "A1_ASIR_excl_URI_COVID_trends",
     "23b_ASIR_excl_URI_COVID_series": "A1_ASIR_excl_URI_COVID_series",
     "23c_Country_ASIR_excl_2023": "A2_country_ASIR_excl_URI_COVID_2023",
@@ -1012,7 +1008,7 @@ for k in ("SuppTable26d_SDG_aligned_indicators",):
         (~((T[k]["PI low"] <= T[k]["Projected 2030"]) & (T[k]["Projected 2030"] <= T[k]["PI high"]))).sum(),
         0,
     )
-# An exact match (1e-6) was expected first and failed: the published Global is not the exact sum of the 204 published locations (max 0.145%).
+# An exact match (1e-6) was expected first and failed: the published Global is not the exact sum of the 203 published locations (max 0.146%).
 qc(
     "Countries sum to published Global (L2), within 0.2%",
     "max relative error",
